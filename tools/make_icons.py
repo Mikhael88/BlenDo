@@ -300,16 +300,6 @@ def g_modo_view_pie(c, a):
             (32+20*math.cos(-math.pi/2+0.39),(32+20*math.sin(-math.pi/2+0.39)))], a, 0.9)
     c.circle((32,32), 4.5, a)
 
-def g_pie_rename_children(c, a):
-    c.circle((32,14), 5, a)
-    c.circle((18,44), 4.5, WHITE, 0.85)
-    c.circle((46,44), 4.5, WHITE, 0.85)
-    c.line((32,19),(32,30), 1.8, WHITE, 0.6)
-    c.line((18,39),(18,30), 1.8, WHITE, 0.6)
-    c.line((46,39),(46,30), 1.8, WHITE, 0.6)
-    c.line((18,30),(46,30), 1.8, WHITE, 0.6)
-    c.rect(26,50,12,6, a, 0.8)
-
 def g_quick_camera_gizmo(c, a):
     c.rrect(10,22,30,22,4, WHITE, 0.75)
     c.poly([(40,28),(52,20),(52,46),(40,38)], WHITE, 0.75)
@@ -458,7 +448,6 @@ GLYPHS = {
     "multi_object_material_assign": ("mat", g_multi_object_material_assign),
     "multires_hotkeys": ("sculpt", g_multires_hotkeys),
     "modo_view_pie": ("view", g_modo_view_pie),
-    "pie_rename_children": ("view", g_pie_rename_children),
     "quick_camera_gizmo": ("camera", g_quick_camera_gizmo),
     "real_world_uv_scale": ("uv", g_real_world_uv_scale),
     "rizomuv_bridge": ("uv", g_rizomuv_bridge),

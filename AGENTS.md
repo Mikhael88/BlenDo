@@ -4,7 +4,7 @@ Read this before making any change to this repository.
 
 ## What this is
 
-Monorepo of **23 independent Blender 5.x addons** (tested on 5.3) + a GitHub Pages catalog.
+Monorepo of **22 independent Blender 5.x addons** (tested on 5.3) + a GitHub Pages catalog.
 Owner: Michele Faccoli (GitHub: `Mikhael88`). Docs/UI language: **English**.
 
 - Repo: https://github.com/Mikhael88/blender-addons (public, GPL-3.0)
@@ -13,7 +13,7 @@ Owner: Michele Faccoli (GitHub: `Mikhael88`). Docs/UI language: **English**.
 
 ## Hard rules
 
-1. **Never re-add excluded plugins.** `tools/excluded.json` lists 12 names permanently
+1. **Never re-add excluded plugins.** `tools/excluded.json` lists 13 names permanently
    removed at the owner's request (2026-11-27) — see `EXCLUDED.md`. The icon generator,
    release builder and integration checker skip them automatically. Do not edit that
    list or recreate those folders under `addons/`.
@@ -116,7 +116,7 @@ configured: plain `git push` works. Pages source: `main` branch, `/docs` folder.
 
 ## Current status (2026-11-27)
 
-- 23/23 plugins PASS individually and registered together; **0 keymap collisions**.
+- 22/22 plugins PASS individually and registered together; **0 keymap collisions**.
 - Deliberate native-key overrides (documented in each README — keep them):
   Ctrl+Space view pie (`modo_view_pie`), Shift+S MODO pie + Shift+RMB cursor attach
   (`modo_workflow_suite`, toggleable in prefs), 1/2/3 select-mode with memory
@@ -126,5 +126,5 @@ configured: plain `git push` works. Pages source: `main` branch, `/docs` folder.
   `mesh.auto_bridge`; with Auto Bridge excluded it never shows. Harmless, keep.
 - **Pending owner action:** GUI eyeball check of panels/icons (headless checks can't
   render UI). After the owner approves, replace the live Blender 5.3 addon copies with
-  the polished versions of the 23 keepers, backing up originals first. The 12 excluded
+  the polished versions of the 22 keepers, backing up originals first. The 13 excluded
   plugins' live copies stay untouched.

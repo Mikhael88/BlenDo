@@ -13,6 +13,7 @@ and integration checker all skip these names automatically.
 | Continuous Bridge | `continuous_bridge` |
 | Geo Clipper | `geo_clipper` |
 | GLB Optimizer Pro | `glb_optimizer_pro` |
+| Pie Rename Children | `pie_rename_children` |
 | RizomUV Bridge | `rizomuv_bridge` |
 | Sculpt Alt+LMB Invert | `sculpt_alt_invert` |
 | Serie R — Geometry Tags | `srg_geometry_tags` |

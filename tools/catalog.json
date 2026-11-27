@@ -114,13 +114,6 @@
    "usage": "In Sculpt Mode with a Multires modifier: D up, Shift+D down, Ctrl+D subdivide."
   },
   {
-   "name": "pie_rename_children",
-   "title": "Pie Rename Children",
-   "category": "3D View",
-   "blurb": "Mouse-forward-button pie menu that renames children after their parent's hierarchy (NxNxN sizes).",
-   "usage": "Press the mouse forward button over a parent object, pick a rename pattern from the pie."
-  },
-  {
    "name": "quick_camera_gizmo",
    "title": "Quick Camera Gizmo",
    "category": "Camera",

@@ -33,7 +33,6 @@ or use the table below.
 | Multi Curved Loop Cut | Mesh | Curved loop cuts on multiple edge rings | [read](addons/multi_loop_slice/README.md) |
 | Multi-Object Material Assign | Material | Assign material to faces across all multi-edit objects | [read](addons/multi_object_material_assign/README.md) |
 | Multires Hotkeys | Sculpt | D / Shift+D multires levels, Ctrl+D subdivide | [read](addons/multires_hotkeys/README.md) |
-| Pie Rename Children | 3D View | Mouse-forward pie to rename children by parent hierarchy | [read](addons/pie_rename_children/README.md) |
 | Quick Camera Gizmo | Camera | On-screen gizmo to select/switch cameras in camera view | [read](addons/quick_camera_gizmo/README.md) |
 | Quick Material Assign | Material | Alt+M material assign on faces; M stays merge | [read](addons/quick_material_assign/README.md) |
 | Real World UV Scale | UV | Scale UVs to real-world size from area or edge reference | [read](addons/real_world_uv_scale/README.md) |
