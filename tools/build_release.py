@@ -11,8 +11,22 @@ os.makedirs(DIST, exist_ok=True)
 os.makedirs(os.path.join(DOCS, "icons"), exist_ok=True)
 os.makedirs(os.path.join(DOCS, "dist"), exist_ok=True)
 
+EXCLUDED = set()
+_exp = os.path.join(WS, "tools", "excluded.json")
+if os.path.isfile(_exp):
+    with open(_exp, encoding="utf-8") as f:
+        EXCLUDED = set(json.load(f)["names"])
+
 names = sorted(d for d in os.listdir(ADDONS)
-               if os.path.isfile(os.path.join(ADDONS, d, "__init__.py")))
+               if os.path.isfile(os.path.join(ADDONS, d, "__init__.py"))
+               and d not in EXCLUDED)
+# drop stale artifacts of excluded plugins
+for name in EXCLUDED:
+    for p in (os.path.join(DIST, name + ".zip"),
+              os.path.join(DOCS, "dist", name + ".zip"),
+              os.path.join(DOCS, "icons", name + ".png")):
+        if os.path.isfile(p):
+            os.remove(p)
 for name in names:
     src = os.path.join(ADDONS, name)
     zpath = os.path.join(DIST, name + ".zip")

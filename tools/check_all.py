@@ -7,8 +7,15 @@ WS = r"C:\Users\morga\Documents\blender-addons"
 ADDONS = os.path.join(WS, "addons")
 import bpy
 
+EXCLUDED = set()
+_exp = os.path.join(WS, "tools", "excluded.json")
+if os.path.isfile(_exp):
+    with open(_exp, encoding="utf-8") as f:
+        EXCLUDED = set(json.load(f)["names"])
+
 names = sorted(d for d in os.listdir(ADDONS)
-               if os.path.isfile(os.path.join(ADDONS, d, "__init__.py")))
+               if os.path.isfile(os.path.join(ADDONS, d, "__init__.py"))
+               and d not in EXCLUDED)
 
 loaded = []
 failures = []

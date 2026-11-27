@@ -479,7 +479,13 @@ GLYPHS = {
 }
 
 def main():
-    names = sorted(GLYPHS)
+    ex = set()
+    exp = os.path.join(WS, "tools", "excluded.json")
+    if os.path.isfile(exp):
+        import json
+        with open(exp, encoding="utf-8") as f:
+            ex = set(json.load(f)["names"])
+    names = sorted(n for n in GLYPHS if n not in ex)
     sheet_cols = 6
     rows = (len(names) + sheet_cols - 1) // sheet_cols
     pad = 8
