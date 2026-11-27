@@ -68,5 +68,6 @@ python tools/build_release.py
 ```
 
 Conventions for contributions: [tools/CONVENTIONS.md](tools/CONVENTIONS.md).
+Instructions for AI agents and maintainers: [AGENTS.md](AGENTS.md).
 
 License: GPL-3.0 — see [LICENSE](LICENSE).
