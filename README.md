@@ -80,4 +80,4 @@ python tools/build_release.py
 
 Conventions for contributions: [tools/CONVENTIONS.md](tools/CONVENTIONS.md).
 
-License: to be chosen before publishing.
+License: GPL-3.0 — see [LICENSE](LICENSE).
