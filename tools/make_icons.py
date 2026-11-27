@@ -212,16 +212,6 @@ def g_boolean_bulk_toggle(c, a):
     c.rrect(14,44,36,12,6, WHITE, 0.25)
     c.circle((44,50), 4.4, a)
 
-def g_cad_prep_toolkit(c, a):
-    c.rect(12,14,30,30, WHITE, 0.35)
-    for t in (22, 32):
-        c.line((t,14),(t,44), 1.2, WHITE, 0.35)
-        c.line((12,t),(42,t), 1.2, WHITE, 0.35)
-    # sparkle
-    cx, cy = 46, 46
-    c.poly([(cx,cy-9),(cx+2.4,cy-2.4),(cx+9,cy),(cx+2.4,cy+2.4),
-            (cx,cy+9),(cx-2.4,cy+2.4),(cx-9,cy),(cx-2.4,cy-2.4)], a)
-
 def g_continuous_bridge(c, a):
     for i, x in enumerate((15, 32, 49)):
         c.ring((x, 32), 8, 2.4, a if i == 1 else WHITE, 0.95 if i == 1 else 0.7)
@@ -255,14 +245,18 @@ def g_geo_clipper(c, a):
     c.dash((8,32),(56,32), 2.4, a, 4, 2.6)
     c.poly([(32,10),(51,21),(32,32),(13,21)], a, 0.25)
 
-def g_mesh_cleaner_plus(c, a):
-    c.rect(12,12,28,28, WHITE, 0.35)
-    for t in (21.3, 30.6):
-        c.line((t,12),(t,40), 1.1, WHITE, 0.35)
-        c.line((12,t),(40,t), 1.1, WHITE, 0.35)
-    c.line((46,34),(46,54), 3.4, a)
-    c.line((36,44),(56,44), 3.4, a)
-    c.circle((17,17), 2, a)
+def g_mesh_prep_kit(c, a):
+    # clean quad grid with a merge edge and a done badge
+    c.rect(10,14,30,30, WHITE, 0.35)
+    for t in (20, 30):
+        c.line((t,14),(t,44), 1.1, WHITE, 0.35)
+        c.line((10,t),(40,t), 1.1, WHITE, 0.35)
+    c.line((20,14),(30,44), 1.6, a, 0.55)
+    c.circle((20,14), 1.7, a)
+    c.circle((30,44), 1.7, a)
+    c.circle((47,45), 11, WHITE, 0.16)
+    c.line((41,45),(45,50), 2.6, a)
+    c.line((45,50),(54,39), 2.6, a)
 
 def g_modo_passes(c, a):
     for i, dy in enumerate((0, 9, 18)):
@@ -436,13 +430,12 @@ GLYPHS = {
     "auto_align_ground": ("object", g_auto_align_ground),
     "auto_bridge": ("mesh", g_auto_bridge),
     "boolean_bulk_toggle": ("object", g_boolean_bulk_toggle),
-    "cad_prep_toolkit": ("mesh", g_cad_prep_toolkit),
     "continuous_bridge": ("mesh", g_continuous_bridge),
     "cycles_fixed_ipr": ("render", g_cycles_fixed_ipr),
     "edge_angle_selector": ("mesh", g_edge_angle_selector),
     "electric_flow_arrows": ("anim", g_electric_flow_arrows),
     "geo_clipper": ("render", g_geo_clipper),
-    "mesh_cleaner_plus": ("mesh", g_mesh_cleaner_plus),
+    "mesh_prep_kit": ("mesh", g_mesh_prep_kit),
     "modo_passes": ("render", g_modo_passes),
     "modo_workflow_suite": ("view", g_modo_workflow_suite),
     "multi_object_material_assign": ("mat", g_multi_object_material_assign),

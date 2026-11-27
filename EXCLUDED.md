@@ -10,9 +10,11 @@ and integration checker all skip these names automatically.
 | AIL FX — Neon Edge Glow | `ail_fx` |
 | Arch Camera Match | `arch_camera_match` |
 | Auto Bridge | `auto_bridge` |
+| CAD & Hard Surface Prep Toolkit | `cad_prep_toolkit` (merged into `mesh_prep_kit`) |
 | Continuous Bridge | `continuous_bridge` |
 | Geo Clipper | `geo_clipper` |
 | GLB Optimizer Pro | `glb_optimizer_pro` |
+| Mesh Cleaner Plus | `mesh_cleaner_plus` (merged into `mesh_prep_kit`) |
 | Pie Rename Children | `pie_rename_children` |
 | RizomUV Bridge | `rizomuv_bridge` |
 | Sculpt Alt+LMB Invert | `sculpt_alt_invert` |
@@ -25,6 +27,9 @@ Polished copies are archived locally outside the repo at
 `C:\Users\morga\Documents\blender-addons-excluded\` (the original scripts also
 remain in the live Blender addons folders, untouched).
 
-Note: `cad_prep_toolkit` still contains a guarded "Extra Modeling Tools" box
-that appears only if some installed addon provides `mesh.auto_bridge`; with
-Auto Bridge excluded it simply never shows. No code dependency remains.
+Note: `cad_prep_toolkit` and `mesh_cleaner_plus` were merged into `mesh_prep_kit`
+v2.0.0 (2026-11-27). Their sources are archived at
+`C:\Users\morga\Documents\blender-addons-excluded\`, they are blocklisted here so
+the old zips can never come back, and their dead "Extra Modeling Tools /
+Auto Bridge" box was intentionally dropped — `bpy.ops.mesh.auto_bridge` does not
+exist in Blender 5.3. No code dependency remains.

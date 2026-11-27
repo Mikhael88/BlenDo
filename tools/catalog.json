@@ -30,13 +30,6 @@
    "usage": "Select objects, toggle all Boolean modifiers from the panel or its hotkey."
   },
   {
-   "name": "cad_prep_toolkit",
-   "title": "CAD & Hard Surface Prep Toolkit",
-   "category": "Mesh",
-   "blurb": "CAD cleanup kit: merge doubles, origin to geometry, clear custom normals, n-gons to quads, UV scale align.",
-   "usage": "Import CAD mesh, run the prep steps from the toolkit panel in Edit/Object mode."
-  },
-  {
    "name": "cycles_fixed_ipr",
    "title": "Cycles Fixed-Res IPR",
    "category": "Render",
@@ -58,11 +51,11 @@
    "usage": "Create a flow arrow between points, set easing and repetitions, play the animation."
   },
   {
-   "name": "mesh_cleaner_plus",
-   "title": "Mesh Cleaner Plus",
+   "name": "mesh_prep_kit",
+   "title": "Mesh Prep Kit",
    "category": "Mesh",
-   "blurb": "MODO-style mesh cleanup: tris to quads, normals/holes/materials/loose cleanup, scene quick clean.",
-   "usage": "In Edit Mode run individual cleanup steps or the scene quick-clean from the panel."
+   "blurb": "Cleanup and CAD prep in one panel: merge, loose/holes, tris and n-gons to quads, normals, materials, origin, UV scale.",
+   "usage": "Open the Mesh Prep tab in the N-panel, run Quick Clean or the individual steps on selected meshes."
   },
   {
    "name": "modo_mirror",

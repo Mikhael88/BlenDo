@@ -4,7 +4,7 @@ Read this before making any change to this repository.
 
 ## What this is
 
-Monorepo of **22 independent Blender 5.x addons** (tested on 5.3) + a GitHub Pages catalog.
+Monorepo of **21 independent Blender 5.x addons** (tested on 5.3) + a GitHub Pages catalog.
 Owner: Michele Faccoli (GitHub: `Mikhael88`). Docs/UI language: **English**.
 
 - Repo: https://github.com/Mikhael88/blender-addons (public, GPL-3.0)
@@ -13,10 +13,11 @@ Owner: Michele Faccoli (GitHub: `Mikhael88`). Docs/UI language: **English**.
 
 ## Hard rules
 
-1. **Never re-add excluded plugins.** `tools/excluded.json` lists 13 names permanently
-   removed at the owner's request (2026-11-27) — see `EXCLUDED.md`. The icon generator,
-   release builder and integration checker skip them automatically. Do not edit that
-   list or recreate those folders under `addons/`.
+1. **Never re-add excluded plugins.** `tools/excluded.json` lists 15 names: 13 permanently
+   removed at the owner's request (2026-11-27) plus `cad_prep_toolkit` and
+   `mesh_cleaner_plus`, merged into `mesh_prep_kit` v2.0.0 — see `EXCLUDED.md`. The icon
+   generator, release builder and integration checker skip them automatically. Do not edit
+   that list or recreate those folders under `addons/`.
 2. **Live Blender addons are read-only reference.**
    `C:\Users\morga\AppData\Roaming\Blender Foundation\Blender\<ver>\scripts\addons`
    (versions 4.3–5.3) holds the owner's original messy scripts. Never modify them
@@ -106,7 +107,7 @@ configured: plain `git push` works. Pages source: `main` branch, `/docs` folder.
 - Multires: `mod.sculpt_level` was renamed `mod.sculpt_levels` in 5.x.
   `multires_hotkeys` has a compat getter/setter — reuse that pattern.
 - `window_manager.popup_menu()` **hard-crashes** `--background` (access violation) —
-  guard with `bpy.app.background` (see `mesh_cleaner_plus`).
+  guard with `bpy.app.background` (see `mesh_prep_kit`).
 - Custom preview icons: `icon_id` reads 0 in `--background` (no GPU context) — expected,
   not a bug; verify visually in GUI. `import bpy.utils.previews` is required on 5.3.
 - Keymap spaces: `"Object Mode"`/`"Mesh"` → `space_type='EMPTY'`; `"Sculpt"`/`"3D View"`
@@ -116,15 +117,17 @@ configured: plain `git push` works. Pages source: `main` branch, `/docs` folder.
 
 ## Current status (2026-11-27)
 
-- 22/22 plugins PASS individually and registered together; **0 keymap collisions**.
+- 21/21 plugins PASS individually and registered together; **0 keymap collisions**.
 - Deliberate native-key overrides (documented in each README — keep them):
   Ctrl+Space view pie (`modo_view_pie`), Shift+S MODO pie + Shift+RMB cursor attach
   (`modo_workflow_suite`, toggleable in prefs), 1/2/3 select-mode with memory
   (`selection_memory`), D/Shift+D multires levels over Annotate while enabled
   (`multires_hotkeys`).
-- `cad_prep_toolkit` has a guarded box that only shows if some installed addon provides
-  `mesh.auto_bridge`; with Auto Bridge excluded it never shows. Harmless, keep.
+- `cad_prep_toolkit` and `mesh_cleaner_plus` were merged into `mesh_prep_kit` v2.0.0
+  (2026-11-27), which keeps all 19 legacy `bl_idname`s. Their dead "Extra Modeling Tools /
+  Auto Bridge" box was intentionally dropped in the merge: `bpy.ops.mesh.auto_bridge` does
+  not exist in Blender 5.3, so it could never show.
 - **Pending owner action:** GUI eyeball check of panels/icons (headless checks can't
   render UI). After the owner approves, replace the live Blender 5.3 addon copies with
-  the polished versions of the 22 keepers, backing up originals first. The 13 excluded
+  the polished versions of the 21 keepers, backing up originals first. The 15 excluded
   plugins' live copies stay untouched.

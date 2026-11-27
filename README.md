@@ -21,11 +21,10 @@ or use the table below.
 | Auto Align & Ground | Object | Origin to geometry, center X/Y, base to Z=0, apply transforms | [read](addons/auto_align_ground/README.md) |
 | Batch Camera Render | Render | Background multi-camera render queue with reorderable list | [read](addons/batch_camera_render/README.md) |
 | Boolean Bulk Toggle | Object | Enable/disable all Boolean modifiers on selection at once | [read](addons/boolean_bulk_toggle/README.md) |
-| CAD & Hard Surface Prep Toolkit | Mesh | Merge doubles, normals cleanup, n-gons to quads, UV scale align | [read](addons/cad_prep_toolkit/README.md) |
 | Cycles Fixed-Res IPR | Render | Locked-resolution GPU Cycles preview with fast denoise | [read](addons/cycles_fixed_ipr/README.md) |
 | Edge Angle Selector | Mesh | Select edges by dihedral angle with live threshold | [read](addons/edge_angle_selector/README.md) |
 | Electric Flow Arrows | Animation | Animated flow arrows with separate easing and repetitions | [read](addons/electric_flow_arrows/README.md) |
-| Mesh Cleaner Plus | Mesh | MODO-style cleanup: tris→quads, holes, loose, normals, materials | [read](addons/mesh_cleaner_plus/README.md) |
+| Mesh Prep Kit | Mesh | Cleanup and CAD prep in one panel: merge, holes, tris/n-gons to quads, normals, materials, origin, UVs | [read](addons/mesh_prep_kit/README.md) |
 | MODO Mirror | Mesh | Mirror selection with axis choice, MODO-style | [read](addons/modo_mirror/README.md) |
 | MODO Passes | Render | Scene-state render pass variants with batch rendering | [read](addons/modo_passes/README.md) |
 | MODO View Pie | 3D View | MODO-style view pie on Ctrl+Space | [read](addons/modo_view_pie/README.md) |
