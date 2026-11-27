@@ -1,0 +1,177 @@
+[
+ {
+  "name": "ail_fx",
+  "source": "C:\\Users\\morga\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\scripts\\addons\\ail_fx.py",
+  "kind": "single->package"
+ },
+ {
+  "name": "arch_camera_match",
+  "source": "C:\\Users\\morga\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\scripts\\addons\\arch_camera_match.py",
+  "kind": "single->package"
+ },
+ {
+  "name": "auto_align_ground",
+  "source": "C:\\Users\\morga\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\scripts\\addons\\auto_align_ground.py",
+  "kind": "single->package"
+ },
+ {
+  "name": "auto_bridge",
+  "source": "C:\\Users\\morga\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\scripts\\addons\\auto_bridge_addon.py",
+  "kind": "single->package"
+ },
+ {
+  "name": "boolean_bulk_toggle",
+  "source": "C:\\Users\\morga\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\scripts\\addons\\boolean_bulk_toggle.py",
+  "kind": "single->package"
+ },
+ {
+  "name": "cad_prep_toolkit",
+  "source": "C:\\Users\\morga\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\scripts\\addons\\cad_prep_toolkit.py",
+  "kind": "single->package"
+ },
+ {
+  "name": "continuous_bridge",
+  "source": "C:\\Users\\morga\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\scripts\\addons\\continuous_bridge.py",
+  "kind": "single->package"
+ },
+ {
+  "name": "cycles_fixed_ipr",
+  "source": "C:\\Users\\morga\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\scripts\\addons\\cycles_fixed_ipr.py",
+  "kind": "single->package"
+ },
+ {
+  "name": "edge_angle_selector",
+  "source": "C:\\Users\\morga\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\scripts\\addons\\edge_angle_selector_45_live_v1_0_1.py",
+  "kind": "single->package"
+ },
+ {
+  "name": "electric_flow_arrows",
+  "source": "C:\\Users\\morga\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\scripts\\addons\\electric_flow_addon.py",
+  "kind": "single->package"
+ },
+ {
+  "name": "geo_clipper",
+  "source": "C:\\Users\\morga\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\scripts\\addons\\geo_clipper.py",
+  "kind": "single->package"
+ },
+ {
+  "name": "mesh_cleaner_plus",
+  "source": "C:\\Users\\morga\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\scripts\\addons\\mesh_cleaner_plus_45_v1_2_0.py",
+  "kind": "single->package"
+ },
+ {
+  "name": "modo_passes",
+  "source": "C:\\Users\\morga\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\scripts\\addons\\modo_passes",
+  "kind": "package"
+ },
+ {
+  "name": "modo_workflow_suite",
+  "source": "C:\\Users\\morga\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\scripts\\addons\\modo_workflow_suite.py",
+  "kind": "single->package"
+ },
+ {
+  "name": "multi_object_material_assign",
+  "source": "C:\\Users\\morga\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\scripts\\addons\\multi_object_material_assign.py",
+  "kind": "single->package"
+ },
+ {
+  "name": "multires_hotkeys",
+  "source": "C:\\Users\\morga\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\scripts\\addons\\multires_hotkeys.py",
+  "kind": "single->package"
+ },
+ {
+  "name": "modo_view_pie",
+  "source": "C:\\Users\\morga\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\scripts\\addons\\pie-menu-views-custom.py",
+  "kind": "single->package"
+ },
+ {
+  "name": "pie_rename_children",
+  "source": "C:\\Users\\morga\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\scripts\\addons\\pie_rename_children.py",
+  "kind": "single->package"
+ },
+ {
+  "name": "quick_camera_gizmo",
+  "source": "C:\\Users\\morga\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\scripts\\addons\\quick_camera_gizmo.py",
+  "kind": "single->package"
+ },
+ {
+  "name": "real_world_uv_scale",
+  "source": "C:\\Users\\morga\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\scripts\\addons\\real_world_uv_scale.py",
+  "kind": "single->package"
+ },
+ {
+  "name": "rizomuv_bridge",
+  "source": "C:\\Users\\morga\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\scripts\\addons\\rizomuv_bridge.py",
+  "kind": "single->package"
+ },
+ {
+  "name": "batch_camera_render",
+  "source": "C:\\Users\\morga\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\scripts\\addons\\run-batch-camera.py",
+  "kind": "single->package"
+ },
+ {
+  "name": "sculpt_alt_invert",
+  "source": "C:\\Users\\morga\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\scripts\\addons\\sculpt_alt_invert_only_v1_0_3.py",
+  "kind": "single->package"
+ },
+ {
+  "name": "select_through_enclosed",
+  "source": "C:\\Users\\morga\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\scripts\\addons\\select_through_enclosed.py",
+  "kind": "single->package"
+ },
+ {
+  "name": "selection_memory",
+  "source": "C:\\Users\\morga\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\scripts\\addons\\selection_memory.py",
+  "kind": "single->package"
+ },
+ {
+  "name": "smoothing_groups",
+  "source": "C:\\Users\\morga\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\scripts\\addons\\smoothing_groups.py",
+  "kind": "single->package"
+ },
+ {
+  "name": "srg_geometry_tags",
+  "source": "C:\\Users\\morga\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\scripts\\addons\\srg_geometry_tags.py",
+  "kind": "single->package"
+ },
+ {
+  "name": "srg_hierarchy",
+  "source": "C:\\Users\\morga\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\scripts\\addons\\srg_hierarchy.py",
+  "kind": "single->package"
+ },
+ {
+  "name": "srg_instance_locator",
+  "source": "C:\\Users\\morga\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\scripts\\addons\\srg_instance_locator.py",
+  "kind": "single->package"
+ },
+ {
+  "name": "srg_locator",
+  "source": "C:\\Users\\morga\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\scripts\\addons\\srg_locator.py",
+  "kind": "single->package"
+ },
+ {
+  "name": "asset_optimizer",
+  "source": "C:\\Users\\morga\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\scripts\\addons\\test-optimizer-chatGPT.py",
+  "kind": "single->package"
+ },
+ {
+  "name": "multi_loop_slice",
+  "source": "C:\\Users\\morga\\AppData\\Roaming\\Blender Foundation\\Blender\\4.5\\scripts\\addons\\MultiLoopSlice-4-blender.py",
+  "kind": "single->package"
+ },
+ {
+  "name": "modo_mirror",
+  "source": "C:\\Users\\morga\\AppData\\Roaming\\Blender Foundation\\Blender\\4.4\\scripts\\addons\\mirror-blender.py",
+  "kind": "single->package"
+ },
+ {
+  "name": "quick_material_assign",
+  "source": "C:\\Users\\morga\\AppData\\Roaming\\Blender Foundation\\Blender\\4.4\\scripts\\addons\\assignì-material-blender.py",
+  "kind": "single->package"
+ },
+ {
+  "name": "glb_optimizer_pro",
+  "source": "C:\\Users\\morga\\AppData\\Roaming\\Blender Foundation\\Blender\\5.0\\scripts\\addons\\glb-optimizer.py",
+  "kind": "single->package"
+ }
+]

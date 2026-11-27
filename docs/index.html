@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blender Addons — Michele Faccoli</title>
+<style>
+  :root {
+    --bg: #16181c; --card: #23262b; --border: #3a3f47;
+    --text: #f2f4f7; --dim: #9aa5b1; --accent: #f5a623;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  header {
+    padding: 40px 24px 24px; max-width: 1180px; margin: 0 auto;
+  }
+  h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: .2px; }
+  header p { margin: 0; color: var(--dim); max-width: 760px; }
+  .toolbar {
+    max-width: 1180px; margin: 0 auto; padding: 0 24px 18px;
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  }
+  #q {
+    flex: 1 1 240px; padding: 9px 14px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    font-size: 14px; outline: none;
+  }
+  #q:focus { border-color: var(--accent); }
+  .chip {
+    padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
+    background: transparent; color: var(--dim); cursor: pointer; font-size: 13px;
+  }
+  .chip.on { background: var(--accent); border-color: var(--accent); color: #16181c; font-weight: 600; }
+  main {
+    max-width: 1180px; margin: 0 auto; padding: 0 24px 60px;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .card .top { display: flex; gap: 14px; align-items: center; }
+  .card img { width: 52px; height: 52px; border-radius: 10px; flex: none; }
+  .card h2 { margin: 0; font-size: 16px; }
+  .cat { color: var(--dim); font-size: 12px; text-transform: uppercase; letter-spacing: .6px; }
+  .blurb { margin: 0; color: var(--text); font-size: 14px; }
+  .usage { margin: 0; color: var(--dim); font-size: 13px; }
+  .usage b { color: var(--text); font-weight: 600; }
+  .links { margin-top: auto; display: flex; gap: 10px; }
+  .links a {
+    font-size: 13px; text-decoration: none; padding: 6px 12px; border-radius: 7px;
+    border: 1px solid var(--border); color: var(--text);
+  }
+  .links a:hover { border-color: var(--accent); color: var(--accent); }
+  .links a.dl { background: var(--accent); border-color: var(--accent); color: #16181c; font-weight: 600; }
+  #count { color: var(--dim); font-size: 13px; margin-left: auto; }
+  footer { color: var(--dim); text-align: center; padding: 0 24px 40px; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Blender Addons</h1>
+  <p>A collection of workflow tools for Blender 5.x — MODO-style modeling, camera matching,
+     sculpt shortcuts, render passes and asset export. Each addon is independent: install only
+     what you need.</p>
+</header>
+<div class="toolbar">
+  <input id="q" type="search" placeholder="Search tools…">
+  <div id="cats" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+  <span id="count"></span>
+</div>
+<main id="grid"></main>
+<footer>Blender 5.0+ · tested on 5.3 · icons generated in code (tools/make_icons.py)</footer>
+<script>
+let DATA = [], activeCat = "";
+const grid = document.getElementById("grid");
+const q = document.getElementById("q");
+const catsEl = document.getElementById("cats");
+
+fetch("catalog.json").then(r => r.json()).then(d => {
+  DATA = d.plugins;
+  window.REPO = d.repo_url || "";
+  const cats = [...new Set(DATA.map(p => p.category))].sort();
+  const all = document.createElement("button");
+  all.className = "chip on"; all.textContent = "All";
+  all.onclick = () => { activeCat = ""; render(); };
+  catsEl.appendChild(all);
+  cats.forEach(c => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.textContent = c;
+    b.onclick = () => { activeCat = c; render(); };
+    catsEl.appendChild(b);
+  });
+  render();
+});
+q.addEventListener("input", render);
+
+function render() {
+  const term = q.value.trim().toLowerCase();
+  [...catsEl.children].forEach((b, i) => {
+    b.classList.toggle("on", i === 0 ? activeCat === "" : b.textContent === activeCat);
+  });
+  const list = DATA.filter(p =>
+    (!activeCat || p.category === activeCat) &&
+    (!term || (p.title + " " + p.blurb + " " + p.name).toLowerCase().includes(term)));
+  document.getElementById("count").textContent = list.length + " tools";
+  grid.innerHTML = "";
+  list.forEach(p => {
+    const card = document.createElement("article");
+    card.className = "card";
+    const doc = window.REPO
+      ? window.REPO + "/blob/main/addons/" + p.name + "/README.md"
+      : "../addons/" + p.name + "/README.md";
+    card.innerHTML =
+      '<div class="top"><img src="icons/' + p.name + '.png" alt="">' +
+      '<div><h2></h2><div class="cat"></div></div></div>' +
+      '<p class="blurb"></p><p class="usage"><b>Use:</b> <span></span></p>' +
+      '<div class="links"><a class="dl" href="dist/' + p.name + '.zip">Download</a>' +
+      '<a href="' + doc + '">Docs</a></div>';
+    card.querySelector("h2").textContent = p.title;
+    card.querySelector(".cat").textContent = p.category;
+    card.querySelector(".blurb").textContent = p.blurb;
+    card.querySelector(".usage span").textContent = p.usage;
+    grid.appendChild(card);
+  });
+}
+</script>
+</body>
+</html>
