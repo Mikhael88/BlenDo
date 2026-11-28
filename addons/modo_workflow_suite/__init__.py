@@ -1808,7 +1808,7 @@ class MODO_OT_pick_action_center(bpy.types.Operator):
 
     def invoke(self, context, event):
         if context.area.type != 'VIEW_3D':
-            self.report({'WARNING'}, "Esegui nella Vista 3D")
+            self.report({'WARNING'}, "Run in the 3D Viewport")
             return {'CANCELLED'}
         self.hover_result = None
         self.is_drag_mode = False
@@ -2732,7 +2732,7 @@ class MODO_OT_interactive_primitive(bpy.types.Operator):
     def invoke(self, context, event):
         global _ACTIVE_PRIMITIVE_MODAL
         if context.area.type != 'VIEW_3D':
-            self.report({'WARNING'}, "Esegui nella Vista 3D")
+            self.report({'WARNING'}, "Run in the 3D Viewport")
             return {'CANCELLED'}
 
         settings = context.scene.modo_workflow
