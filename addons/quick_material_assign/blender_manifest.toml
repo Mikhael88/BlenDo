@@ -1,0 +1,11 @@
+schema_version = "1.0.0"
+id = "quick_material_assign"
+version = "1.0.0"
+name = "Quick Material Assign (Alt+M)"
+tagline = "MODO-style Alt+M material assign; M stays merge"
+maintainer = "Michele Faccoli"
+type = "add-on"
+tags = ["Material"]
+blender_version_min = "5.0.0"
+license = ["SPDX:GPL-3.0-or-later"]
+website = "https://mikhael88.github.io/blender-addons/"

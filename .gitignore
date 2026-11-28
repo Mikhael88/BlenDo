@@ -3,4 +3,5 @@ __pycache__/
 *.blend1
 *.zip
 !docs/dist/*.zip
+!docs/extensions/*.zip
 .DS_Store

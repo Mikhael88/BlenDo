@@ -1,0 +1,441 @@
+{
+  "version": "v1",
+  "blocklist": [],
+  "assetlib_auth_method": "PER_LIBRARY",
+  "data": [
+    {
+      "schema_version": "1.0.0",
+      "id": "asset_optimizer",
+      "name": "Asset Optimizer (GLB / KTX2 / Draco)",
+      "tagline": "Optimize GLB export: texture resize, decimation, KTX2, Draco",
+      "version": "1.0.0",
+      "type": "add-on",
+      "maintainer": "Michele Faccoli",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "5.0.0",
+      "website": "https://mikhael88.github.io/blender-addons/",
+      "tags": [
+        "Import-Export",
+        "Pipeline"
+      ],
+      "archive_url": "./asset_optimizer-1.0.0.zip",
+      "archive_size": 13098,
+      "archive_hash": "sha256:3f86924176c0e06071796e9e1f685c8eb849b9bcf47e3cd66e924c36512b9a0c"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "auto_align_ground",
+      "name": "Auto Align & Ground",
+      "tagline": "Origin to geometry, center X/Y, ground at Z=0, apply transforms",
+      "version": "1.0.0",
+      "type": "add-on",
+      "maintainer": "Michele Faccoli",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "5.0.0",
+      "website": "https://mikhael88.github.io/blender-addons/",
+      "tags": [
+        "Object",
+        "Modeling"
+      ],
+      "archive_url": "./auto_align_ground-1.0.0.zip",
+      "archive_size": 6639,
+      "archive_hash": "sha256:97d4d29ae76404c93b1f6a8ac981f479894e81ce58bc41725de90aeb2bbc5ae4"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "batch_camera_render",
+      "name": "Batch Camera Render",
+      "tagline": "Queue multiple cameras and render them in the background",
+      "version": "1.0.0",
+      "type": "add-on",
+      "maintainer": "Michele Faccoli",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "5.0.0",
+      "website": "https://mikhael88.github.io/blender-addons/",
+      "tags": [
+        "Render"
+      ],
+      "archive_url": "./batch_camera_render-1.0.0.zip",
+      "archive_size": 6926,
+      "archive_hash": "sha256:453b9a9493dc281556c217cdded7d2e3db29bfb330de411d58c5e19271161c81"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "boolean_bulk_toggle",
+      "name": "Boolean Bulk Toggle",
+      "tagline": "Enable or disable all Boolean modifiers on selected objects",
+      "version": "1.0.0",
+      "type": "add-on",
+      "maintainer": "Michele Faccoli",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "5.0.0",
+      "website": "https://mikhael88.github.io/blender-addons/",
+      "tags": [
+        "Object",
+        "Modeling"
+      ],
+      "archive_url": "./boolean_bulk_toggle-1.0.0.zip",
+      "archive_size": 4876,
+      "archive_hash": "sha256:ec26c321ca5bfd9950f3e3d02dbc0571a4e9bedd0813f2d64300eddc091d0418"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "cycles_fixed_ipr",
+      "name": "Cycles Fixed-Res IPR",
+      "tagline": "Locked-resolution Cycles preview on GPU with fast denoise",
+      "version": "1.0.0",
+      "type": "add-on",
+      "maintainer": "Michele Faccoli",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "5.0.0",
+      "website": "https://mikhael88.github.io/blender-addons/",
+      "tags": [
+        "Render"
+      ],
+      "archive_url": "./cycles_fixed_ipr-1.0.0.zip",
+      "archive_size": 14580,
+      "archive_hash": "sha256:c2c96be4c742bcf07c8f004d5b48073255c93beb18649bb5dfc1fd8bd3e1e31b"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "edge_angle_selector",
+      "name": "Edge Angle Selector",
+      "tagline": "Select edges by dihedral angle with a live threshold slider",
+      "version": "1.0.0",
+      "type": "add-on",
+      "maintainer": "Michele Faccoli",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "5.0.0",
+      "website": "https://mikhael88.github.io/blender-addons/",
+      "tags": [
+        "Mesh",
+        "Modeling"
+      ],
+      "archive_url": "./edge_angle_selector-1.0.0.zip",
+      "archive_size": 5180,
+      "archive_hash": "sha256:de867523e313c55c544d8a45bd2cc1ba8fd0a26085afeac61d08872781dd1e99"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "electric_flow_arrows",
+      "name": "Electric Flow Arrows",
+      "tagline": "Animated flow arrows with easing and repetition controls",
+      "version": "1.0.0",
+      "type": "add-on",
+      "maintainer": "Michele Faccoli",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "5.0.0",
+      "website": "https://mikhael88.github.io/blender-addons/",
+      "tags": [
+        "Animation"
+      ],
+      "archive_url": "./electric_flow_arrows-1.0.0.zip",
+      "archive_size": 10845,
+      "archive_hash": "sha256:f395b1a72e0aff67ef11f6b93d7de3ba86b495ea245c27db99b19cbbb3738c87"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "mesh_prep_kit",
+      "name": "Mesh Prep Kit",
+      "tagline": "Cleanup and CAD prep: merge, holes, quads, normals, UVs",
+      "version": "1.0.0",
+      "type": "add-on",
+      "maintainer": "Michele Faccoli",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "5.0.0",
+      "website": "https://mikhael88.github.io/blender-addons/",
+      "tags": [
+        "Mesh",
+        "Modeling"
+      ],
+      "archive_url": "./mesh_prep_kit-1.0.0.zip",
+      "archive_size": 18952,
+      "archive_hash": "sha256:88aec8a7e605efa9d510569aec7eed345b89e2070317235c13bade7d9def16ac"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "modo_mirror",
+      "name": "MODO Mirror",
+      "tagline": "MODO-style mirror of the selection with axis choice",
+      "version": "1.0.0",
+      "type": "add-on",
+      "maintainer": "Michele Faccoli",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "5.0.0",
+      "website": "https://mikhael88.github.io/blender-addons/",
+      "tags": [
+        "Mesh",
+        "Modeling"
+      ],
+      "archive_url": "./modo_mirror-1.0.0.zip",
+      "archive_size": 3764,
+      "archive_hash": "sha256:7b9f363097987992f513f61a7e6155856e3c3be745b5b81555da058116ca0159"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "modo_passes",
+      "name": "MODO Passes",
+      "tagline": "MODO-style scene-state render passes with batch rendering",
+      "version": "1.0.0",
+      "type": "add-on",
+      "maintainer": "Michele Faccoli",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "5.0.0",
+      "website": "https://mikhael88.github.io/blender-addons/",
+      "tags": [
+        "Render"
+      ],
+      "archive_url": "./modo_passes-1.0.0.zip",
+      "archive_size": 50130,
+      "archive_hash": "sha256:ea666cb0069f662e24b85c5b9b205e2d860010c0343b1a1e58a3a5747ccfa728"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "modo_view_pie",
+      "name": "MODO View Pie",
+      "tagline": "MODO-style view pie menu on Ctrl+Space",
+      "version": "1.0.0",
+      "type": "add-on",
+      "maintainer": "Michele Faccoli",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "5.0.0",
+      "website": "https://mikhael88.github.io/blender-addons/",
+      "tags": [
+        "3D View",
+        "User Interface"
+      ],
+      "archive_url": "./modo_view_pie-1.0.0.zip",
+      "archive_size": 4289,
+      "archive_hash": "sha256:9d101c6c4ea92cb16e30396b5cd304dbc26fc01230ff9869bd9a5a60169b4ad5"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "modo_workflow_suite",
+      "name": "MODO Workflow Suite",
+      "tagline": "MODO action centers, cursor, selection axes and pies",
+      "version": "1.0.0",
+      "type": "add-on",
+      "maintainer": "Michele Faccoli",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "5.0.0",
+      "website": "https://mikhael88.github.io/blender-addons/",
+      "tags": [
+        "3D View",
+        "User Interface"
+      ],
+      "archive_url": "./modo_workflow_suite-1.0.0.zip",
+      "archive_size": 28969,
+      "archive_hash": "sha256:124d6740fe2cdeb5d03e1a106424411080891abd34a0d5c8df2e85dcabddb9ff"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "multires_hotkeys",
+      "name": "Multires Hotkeys",
+      "tagline": "ZBrush-style multires shortcuts: D, Shift+D, Ctrl+D",
+      "version": "1.0.0",
+      "type": "add-on",
+      "maintainer": "Michele Faccoli",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "5.0.0",
+      "website": "https://mikhael88.github.io/blender-addons/",
+      "tags": [
+        "Sculpt"
+      ],
+      "archive_url": "./multires_hotkeys-1.0.0.zip",
+      "archive_size": 3513,
+      "archive_hash": "sha256:9341705586b1c274481a0d1ffc70d4a7f595b6d1489fd0875946ef18a20a3f18"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "multi_loop_slice",
+      "name": "Multi Curved Loop Cut",
+      "tagline": "Curved loop cuts across multiple selected edge rings",
+      "version": "1.0.0",
+      "type": "add-on",
+      "maintainer": "Michele Faccoli",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "5.0.0",
+      "website": "https://mikhael88.github.io/blender-addons/",
+      "tags": [
+        "Mesh",
+        "Modeling"
+      ],
+      "archive_url": "./multi_loop_slice-1.0.0.zip",
+      "archive_size": 5469,
+      "archive_hash": "sha256:f476748c47c9d7990b0d2b40d5e7d8f3f7cfb075b5fc4506439aec0b20b24a5d"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "multi_object_material_assign",
+      "name": "Multi-Object Material Assign",
+      "tagline": "Assign a material across all multi-edit objects at once",
+      "version": "1.0.0",
+      "type": "add-on",
+      "maintainer": "Michele Faccoli",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "5.0.0",
+      "website": "https://mikhael88.github.io/blender-addons/",
+      "tags": [
+        "Material"
+      ],
+      "archive_url": "./multi_object_material_assign-1.0.0.zip",
+      "archive_size": 4837,
+      "archive_hash": "sha256:a32972ace08feb4fc3381cbbd69feff18860d2e2af5255016e94dc5aa731a8c9"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "quick_camera_gizmo",
+      "name": "Quick Camera Gizmo",
+      "tagline": "On-screen gizmo to select and switch cameras in camera view",
+      "version": "1.0.0",
+      "type": "add-on",
+      "maintainer": "Michele Faccoli",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "5.0.0",
+      "website": "https://mikhael88.github.io/blender-addons/",
+      "tags": [
+        "Camera",
+        "3D View"
+      ],
+      "archive_url": "./quick_camera_gizmo-1.0.0.zip",
+      "archive_size": 5174,
+      "archive_hash": "sha256:1ffc7ba83d658f66fd4ae0b2a6316db624b8ec1665ec92a8fbbac673d19cf3ac"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "quick_material_assign",
+      "name": "Quick Material Assign (Alt+M)",
+      "tagline": "MODO-style Alt+M material assign; M stays merge",
+      "version": "1.0.0",
+      "type": "add-on",
+      "maintainer": "Michele Faccoli",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "5.0.0",
+      "website": "https://mikhael88.github.io/blender-addons/",
+      "tags": [
+        "Material"
+      ],
+      "archive_url": "./quick_material_assign-1.0.0.zip",
+      "archive_size": 4441,
+      "archive_hash": "sha256:bb0dca1c29176f12c227f1be21f2cefb7ffc1c0904a9ce8cecb3caa15f5aeeac"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "real_world_uv_scale",
+      "name": "Real World UV Scale",
+      "tagline": "Scale UVs to real-world size from area or edge reference",
+      "version": "1.0.0",
+      "type": "add-on",
+      "maintainer": "Michele Faccoli",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "5.0.0",
+      "website": "https://mikhael88.github.io/blender-addons/",
+      "tags": [
+        "UV",
+        "Mesh"
+      ],
+      "archive_url": "./real_world_uv_scale-1.0.0.zip",
+      "archive_size": 6164,
+      "archive_hash": "sha256:56a051405050cf184295978973905a708966d1da9091572f68d28aecfe9d3588"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "selection_memory",
+      "name": "Selection Memory",
+      "tagline": "Per-mode selection memory on 1/2/3, MODO-style",
+      "version": "1.0.0",
+      "type": "add-on",
+      "maintainer": "Michele Faccoli",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "5.0.0",
+      "website": "https://mikhael88.github.io/blender-addons/",
+      "tags": [
+        "Mesh",
+        "Modeling"
+      ],
+      "archive_url": "./selection_memory-1.0.0.zip",
+      "archive_size": 5604,
+      "archive_hash": "sha256:c8fabd6740670fb2af32be5b779acaca53e38b0852a29230918994c32dc519a6"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "select_through_enclosed",
+      "name": "Select Through Enclosed",
+      "tagline": "Select-through only elements fully inside box, circle or lasso",
+      "version": "1.0.0",
+      "type": "add-on",
+      "maintainer": "Michele Faccoli",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "5.0.0",
+      "website": "https://mikhael88.github.io/blender-addons/",
+      "tags": [
+        "3D View",
+        "User Interface"
+      ],
+      "archive_url": "./select_through_enclosed-1.0.0.zip",
+      "archive_size": 6921,
+      "archive_hash": "sha256:ca2f46167eb0e1a157f6ee0583b417ca6a6c91d76ac6c96185cb380391cb1d2c"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "smoothing_groups",
+      "name": "Smoothing Groups",
+      "tagline": "Per-face smoothing groups converted to sharp edges",
+      "version": "1.0.0",
+      "type": "add-on",
+      "maintainer": "Michele Faccoli",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "5.0.0",
+      "website": "https://mikhael88.github.io/blender-addons/",
+      "tags": [
+        "Mesh",
+        "Modeling"
+      ],
+      "archive_url": "./smoothing_groups-1.0.0.zip",
+      "archive_size": 6424,
+      "archive_hash": "sha256:08f1015ba2d1fae66e4f1d29af6c1540e8fb642394de60b8ea7eff25aa507d85"
+    }
+  ]
+}

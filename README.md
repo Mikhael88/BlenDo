@@ -9,6 +9,26 @@ or use the table below.
 
 ## Install
 
+### Auto-updating extension repository (recommended)
+
+Every push to `main` rebuilds all addons as Blender extensions and publishes a repository index
+on the Pages site. Add it once, then install and update everything from inside Blender:
+
+1. **Edit → Preferences → Extensions**.
+2. Open the **Repositories** dropdown (top right) → **Add Remote Repository…**
+3. URL: `https://mikhael88.github.io/blender-addons/extensions/index.json`
+4. Click **Add Repository**, then install the addons you want from the Extensions list.
+
+Updates are offered by Blender's **Check for Updates** (and periodically at startup when
+*Allow Online Access* is enabled); versions are bumped automatically on each push, so no manual
+re-download is needed.
+
+> If you previously installed a legacy zip via *Add-ons → Install from Disk*, remove or disable
+> that copy first: the legacy add-on and the extension are the same tool and would otherwise
+> register twice.
+
+### Install from disk
+
 1. Download the zip of the tool you want from `dist/` (or the Pages site).
 2. Blender → Edit → Preferences → Add-ons → **Install from Disk…** → pick the zip.
 3. Enable the addon. Each tool is independent — install only what you need.
@@ -47,6 +67,7 @@ Plugins permanently removed from the release at the owner's request are listed i
 ```
 addons/<name>/      one package per tool: __init__.py, icons/, README.md
 docs/               GitHub Pages catalog (index.html + assets)
+docs/extensions/    auto-generated extension repository (index.json + zips)
 tools/              icon generator, headless checkers, release builder, conventions
 dist/               install-from-disk zips (generated)
 ```
@@ -63,6 +84,9 @@ blender --background --factory-startup --python tools/check_all.py
 # regenerate icons / rebuild zips + pages assets
 python tools/make_icons.py
 python tools/build_release.py
+
+# rebuild the auto-updating extension repository (docs/extensions/)
+python tools/build_extensions.py
 ```
 
 Conventions for contributions: [tools/CONVENTIONS.md](tools/CONVENTIONS.md).

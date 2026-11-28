@@ -1,0 +1,11 @@
+schema_version = "1.0.0"
+id = "real_world_uv_scale"
+version = "1.0.0"
+name = "Real World UV Scale"
+tagline = "Scale UVs to real-world size from area or edge reference"
+maintainer = "Michele Faccoli"
+type = "add-on"
+tags = ["UV", "Mesh"]
+blender_version_min = "5.0.0"
+license = ["SPDX:GPL-3.0-or-later"]
+website = "https://mikhael88.github.io/blender-addons/"

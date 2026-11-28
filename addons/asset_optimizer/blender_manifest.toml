@@ -1,0 +1,11 @@
+schema_version = "1.0.0"
+id = "asset_optimizer"
+version = "1.0.0"
+name = "Asset Optimizer (GLB / KTX2 / Draco)"
+tagline = "Optimize GLB export: texture resize, decimation, KTX2, Draco"
+maintainer = "Michele Faccoli"
+type = "add-on"
+tags = ["Import-Export", "Pipeline"]
+blender_version_min = "5.0.0"
+license = ["SPDX:GPL-3.0-or-later"]
+website = "https://mikhael88.github.io/blender-addons/"

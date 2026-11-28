@@ -1,0 +1,11 @@
+schema_version = "1.0.0"
+id = "select_through_enclosed"
+version = "1.0.0"
+name = "Select Through Enclosed"
+tagline = "Select-through only elements fully inside box, circle or lasso"
+maintainer = "Michele Faccoli"
+type = "add-on"
+tags = ["3D View", "User Interface"]
+blender_version_min = "5.0.0"
+license = ["SPDX:GPL-3.0-or-later"]
+website = "https://mikhael88.github.io/blender-addons/"

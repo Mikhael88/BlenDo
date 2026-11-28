@@ -1,0 +1,11 @@
+schema_version = "1.0.0"
+id = "modo_view_pie"
+version = "1.0.0"
+name = "MODO View Pie"
+tagline = "MODO-style view pie menu on Ctrl+Space"
+maintainer = "Michele Faccoli"
+type = "add-on"
+tags = ["3D View", "User Interface"]
+blender_version_min = "5.0.0"
+license = ["SPDX:GPL-3.0-or-later"]
+website = "https://mikhael88.github.io/blender-addons/"

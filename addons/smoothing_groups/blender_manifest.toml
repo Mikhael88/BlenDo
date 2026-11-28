@@ -1,0 +1,11 @@
+schema_version = "1.0.0"
+id = "smoothing_groups"
+version = "1.0.0"
+name = "Smoothing Groups"
+tagline = "Per-face smoothing groups converted to sharp edges"
+maintainer = "Michele Faccoli"
+type = "add-on"
+tags = ["Mesh", "Modeling"]
+blender_version_min = "5.0.0"
+license = ["SPDX:GPL-3.0-or-later"]
+website = "https://mikhael88.github.io/blender-addons/"

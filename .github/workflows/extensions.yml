@@ -1,0 +1,57 @@
+name: Extension Repository
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "addons/**"
+      - "tools/build_extensions.py"
+      - ".github/workflows/extensions.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: extensions
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Blender
+        id: blender-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/blender
+          key: blender-5.3.0-linux-x64
+
+      - name: Download Blender
+        if: steps.blender-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p "$HOME/blender"
+          curl -fsSL -o /tmp/blender.tar.xz \
+            https://download.blender.org/release/Blender5.3/blender-5.3.0-linux-x64.tar.xz
+          tar -xJf /tmp/blender.tar.xz -C "$HOME/blender" --strip-components=1
+
+      - name: Build extension repository
+        run: |
+          python3 tools/build_extensions.py \
+            --blender "$HOME/blender/blender" \
+            --version "1.0.${GITHUB_RUN_NUMBER}"
+
+      - name: Commit generated repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/extensions
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git commit -m "chore: extension repository 1.0.${GITHUB_RUN_NUMBER} [skip ci]"
+          git pull --rebase origin main
+          git push

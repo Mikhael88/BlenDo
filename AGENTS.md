@@ -49,6 +49,7 @@ EXCLUDED.md        permanent removals (owner decision)
 | `tools/check_addon.py` | Single-plugin gate: register/unregister ×2, headless. Prints `PASS`/`FAIL`. |
 | `tools/check_all.py` | Integration gate: registers ALL plugins together, scans real keymap collisions, unregisters in reverse → `tools/integration_report.json`. |
 | `tools/build_release.py` | Rebuilds zips + `docs/` assets from `addons/` and `tools/catalog.json`; deletes artifacts of excluded names. |
+| `tools/build_extensions.py` | Builds the Blender extension repository (`docs/extensions/index.json` + zips); CI runs it on every push with an auto-bumped version. |
 | `tools/make_icons.py` | Regenerates every `icons/icon.png` + `tools/contact_sheet.png`. Pure-stdlib rasterizer; one glyph function per plugin in the `GLYPHS` dict. |
 | `tools/catalog.json` | Site data: `repo_url` + per-plugin `{name,title,category,blurb,usage}`. Per-plugin README is the source of truth; keep in sync. |
 | `tools/excluded.json` | Permanent blocklist (rule 1). |
@@ -66,6 +67,9 @@ EXCLUDED.md        permanent removals (owner decision)
 # regenerate icons / rebuild zips + pages assets (any Python 3)
 python tools\make_icons.py
 python tools\build_release.py
+
+# rebuild the auto-updating extension repository (needs Blender 5.3)
+python tools\build_extensions.py
 ```
 
 Bundled Blender Python: `C:\Program Files\Blender Foundation\Blender 5.3\5.3\python\bin\python.exe`.
@@ -89,6 +93,8 @@ README row, rebuild, commit, push.
 `gh` CLI installed at `C:\Program Files\GitHub CLI\gh.exe` (may not be on PATH in old
 shells — use the full path), authenticated as `Mikhael88`, git credential helper
 configured: plain `git push` works. Pages source: `main` branch, `/docs` folder.
+Every push to `main` runs `.github/workflows/extensions.yml`, which rebuilds
+`docs/extensions/` with version `1.0.<run_number>` and commits it back (`[skip ci]`).
 
 ## Environment gotchas (Windows)
 

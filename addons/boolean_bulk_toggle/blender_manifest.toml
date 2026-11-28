@@ -1,0 +1,11 @@
+schema_version = "1.0.0"
+id = "boolean_bulk_toggle"
+version = "1.0.0"
+name = "Boolean Bulk Toggle"
+tagline = "Enable or disable all Boolean modifiers on selected objects"
+maintainer = "Michele Faccoli"
+type = "add-on"
+tags = ["Object", "Modeling"]
+blender_version_min = "5.0.0"
+license = ["SPDX:GPL-3.0-or-later"]
+website = "https://mikhael88.github.io/blender-addons/"
