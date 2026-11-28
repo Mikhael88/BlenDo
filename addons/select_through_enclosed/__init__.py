@@ -3,7 +3,7 @@ bl_info = {
     "author": "Michele Faccoli",
     "version": (1, 0, 0),
     "blender": (5, 0, 0),
-    "location": "3D Viewport > Shift + Alt + Middle Mouse",
+    "location": "3D Viewport > Shift + Alt + Middle Mouse (add Ctrl to deselect)",
     "description": "Select-through selection that adds only the elements fully inside the drawn area",
     "category": "3D View",
 }
@@ -81,10 +81,12 @@ def _project_local_to_2d(mvp, co, half_w, half_h):
     return (x * inv_w + 1.0) * half_w, (y * inv_w + 1.0) * half_h
 
 
-def apply_select_through_enclosed(context, persp_mat, region_w, region_h, point_in_area):
-    """Add to the selection all elements fully inside the area (ignores occlusion)."""
+def apply_select_through_enclosed(context, persp_mat, region_w, region_h, point_in_area,
+                                  deselect=False):
+    """Add (or remove, when deselect=True) all elements fully inside the area."""
     half_w = region_w * 0.5
     half_h = region_h * 0.5
+    target = not deselect
     changed = False
 
     if context.mode == 'EDIT_MESH':
@@ -111,24 +113,24 @@ def apply_select_through_enclosed(context, persp_mat, region_w, region_h, point_
 
             if sel_vert:
                 for idx, v in enumerate(bm.verts):
-                    if v_in[idx] and not v.select:
-                        v.select = True
+                    if v_in[idx] and v.select != target:
+                        v.select = target
                         obj_changed = True
 
             if sel_edge:
                 for e in bm.edges:
-                    if e.hide or e.select:
+                    if e.hide or e.select == target:
                         continue
                     if v_in[e.verts[0].index] and v_in[e.verts[1].index]:
-                        e.select = True
+                        e.select = target
                         obj_changed = True
 
             if sel_face:
                 for f in bm.faces:
-                    if f.hide or f.select:
+                    if f.hide or f.select == target:
                         continue
                     if all(v_in[v.index] for v in f.verts):
-                        f.select = True
+                        f.select = target
                         obj_changed = True
 
             if obj_changed:
@@ -139,7 +141,7 @@ def apply_select_through_enclosed(context, persp_mat, region_w, region_h, point_
     elif context.mode == 'OBJECT':
         view_layer = context.view_layer
         for obj in context.visible_objects:
-            if obj.hide_select or obj.select_get(view_layer=view_layer):
+            if obj.hide_select or obj.select_get(view_layer=view_layer) == target:
                 continue
             mvp = persp_mat @ obj.matrix_world
             # An object is fully inside if all 8 bound_box corners are inside
@@ -150,7 +152,7 @@ def apply_select_through_enclosed(context, persp_mat, region_w, region_h, point_
                     all_inside = False
                     break
             if all_inside:
-                obj.select_set(True, view_layer=view_layer)
+                obj.select_set(target, view_layer=view_layer)
                 changed = True
 
     return changed
@@ -168,8 +170,12 @@ def _draw_overlay(self, context):
     gpu.state.blend_set('ALPHA')
     gpu.state.line_width_set(1.5)
 
-    fill_color = (0.35, 0.65, 1.0, 0.14)
-    line_color = (0.55, 0.82, 1.0, 0.90)
+    if self._deselect:
+        fill_color = (1.0, 0.35, 0.35, 0.14)
+        line_color = (1.0, 0.6, 0.6, 0.90)
+    else:
+        fill_color = (0.35, 0.65, 1.0, 0.14)
+        line_color = (0.55, 0.82, 1.0, 0.90)
 
     if self._shape == 'BOX':
         x0, y0 = self._start_pos
@@ -261,6 +267,7 @@ class VIEW3D_OT_select_through_enclosed(bpy.types.Operator):
             context.region.width,
             context.region.height,
             tester,
+            deselect=self._deselect,
         )
 
     def invoke(self, context, event):
@@ -271,6 +278,7 @@ class VIEW3D_OT_select_through_enclosed(bpy.types.Operator):
         self._lasso_pts = [self._start_pos]
         self._radius = 50.0
         self._draw_handle = None
+        self._deselect = bool(event.ctrl)
 
         if self._shape == 'CIRCLE' and tool is not None:
             try:
@@ -331,6 +339,7 @@ class VIEW3D_OT_select_through_enclosed(bpy.types.Operator):
                     context.region.width,
                     context.region.height,
                     tester,
+                    deselect=self._deselect,
                 )
             elif self._shape == 'LASSO':
                 tester = _build_point_tester('LASSO', lasso=self._lasso_pts)
@@ -340,6 +349,7 @@ class VIEW3D_OT_select_through_enclosed(bpy.types.Operator):
                     context.region.width,
                     context.region.height,
                     tester,
+                    deselect=self._deselect,
                 )
 
             self._cleanup(context)
@@ -371,6 +381,7 @@ class VIEW3D_PT_select_through_enclosed(bpy.types.Panel):
         col = layout.column(align=True)
         col.label(text="Shift + Alt + Middle Mouse drag")
         col.label(text="Adds only elements fully inside the area")
+        col.label(text="Ctrl + Shift + Alt + Middle Mouse drag: deselects instead")
         col.label(text="Shape follows the active tool: Box, Circle or Lasso")
         col.separator()
         col.label(text="Circle: mouse wheel or [ ] to resize")
@@ -421,6 +432,16 @@ def register():
             value='PRESS',
             shift=True,
             alt=True,
+        )
+        _addon_keymaps.append((km, kmi))
+
+        kmi = km.keymap_items.new(
+            VIEW3D_OT_select_through_enclosed.bl_idname,
+            type='MIDDLEMOUSE',
+            value='PRESS',
+            shift=True,
+            alt=True,
+            ctrl=True,
         )
         _addon_keymaps.append((km, kmi))
 

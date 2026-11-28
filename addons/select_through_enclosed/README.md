@@ -26,9 +26,12 @@ that pokes outside the drawn shape.
    highlight overlay for the area.
 4. Release **Middle Mouse** to apply. The matching elements are added to the
    existing selection.
-5. For Circle Select, use the mouse wheel or `[` / `]` during the drag to change
+5. To remove instead of add, hold **Ctrl + Shift + Alt** while dragging with
+   **Middle Mouse**: the overlay turns red and the enclosed elements are
+   deselected.
+6. For Circle Select, use the mouse wheel or `[` / `]` during the drag to change
    the circle radius.
-6. Press **Esc** or **Right Mouse** to cancel (Circle applies live while dragging,
+7. Press **Esc** or **Right Mouse** to cancel (Circle applies live while dragging,
    so cancelling keeps the last applied step).
 
 The panel **View3D > Sidebar (N) > Select > Select Through Enclosed** shows the
@@ -39,6 +42,7 @@ shortcut reminder.
 | Key | Mode | Action |
 | --- | --- | --- |
 | Shift + Alt + Middle Mouse (drag) | Object Mode, Edit Mode (mesh) | Draw the selection area and add enclosed elements |
+| Ctrl + Shift + Alt + Middle Mouse (drag) | Object Mode, Edit Mode (mesh) | Draw the selection area and deselect enclosed elements |
 | Mouse wheel / `[` / `]` | Circle drag | Shrink / grow the circle radius |
 | Esc / Right Mouse | During the drag | Cancel (Box/Lasso) or stop (Circle) |
 
