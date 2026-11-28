@@ -38,9 +38,6 @@ or use the table below.
 | Select Through Enclosed | 3D View | Box/circle/lasso select-through of fully enclosed elements | [read](addons/select_through_enclosed/README.md) |
 | Selection Memory | Mesh | Per-mode selection memory on 1/2/3, MODO-style | [read](addons/selection_memory/README.md) |
 | Smoothing Groups | Mesh | Per-face smoothing groups → sharp edges, Ctrl+Shift+G | [read](addons/smoothing_groups/README.md) |
-| Serie R - Hierarchy Select | Object | Double-click an object to select its whole hierarchy | [read](addons/srg_hierarchy/README.md) |
-| Serie R - Instance on Locator | Object | Shared-mesh instance on selected locators, centers aligned | [read](addons/srg_instance_locator/README.md) |
-| Serie R - Origin + Locator | Object | Origin to geometry + Plain Axes locator per selected mesh | [read](addons/srg_locator/README.md) |
 
 Retired duplicates and excluded third-party addons are documented in [RETIRED.md](RETIRED.md).
 Plugins permanently removed from the release at the owner's request are listed in [EXCLUDED.md](EXCLUDED.md).
