@@ -1,7 +1,10 @@
 # Excluded from the release (permanent)
 
 Removed at the owner's request on 2026-11-27. These plugins must **not** be
-re-added to this repo in future updates. The machine-readable list lives in
+re-added to this repo in future updates. On 2026-11-28 the owner asked to bring
+back the three Serie R locator tools (`srg_locator`, `srg_hierarchy`,
+`srg_instance_locator`), which are now part of the release again. The
+machine-readable list lives in
 [tools/excluded.json](tools/excluded.json); the icon generator, release builder
 and integration checker all skip these names automatically.
 
@@ -19,9 +22,6 @@ and integration checker all skip these names automatically.
 | RizomUV Bridge | `rizomuv_bridge` |
 | Sculpt Alt+LMB Invert | `sculpt_alt_invert` |
 | Serie R — Geometry Tags | `srg_geometry_tags` |
-| Serie R — Hierarchy Select | `srg_hierarchy` |
-| Serie R — Instance on Locator | `srg_instance_locator` |
-| Serie R — Origin + Locator | `srg_locator` |
 
 Polished copies are archived locally outside the repo at
 `C:\Users\morga\Documents\blender-addons-excluded\` (the original scripts also

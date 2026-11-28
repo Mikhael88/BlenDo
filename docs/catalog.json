@@ -147,6 +147,27 @@
    "category": "Mesh",
    "blurb": "MODO-style per-face smoothing groups, auto-converted to sharp edges.",
    "usage": "Select faces, assign a smoothing group from the panel or Ctrl+Shift+G manager."
+  },
+  {
+   "name": "srg_hierarchy",
+   "title": "Serie R - Hierarchy Select",
+   "category": "Object",
+   "blurb": "Double-click an object to select it with its whole hierarchy; Alt+double-click in the Outliner.",
+   "usage": "Object Mode: double-click an object in the viewport (or Alt+double-click in the Outliner) to select its tree."
+  },
+  {
+   "name": "srg_instance_locator",
+   "title": "Serie R - Instance on Locator",
+   "category": "Object",
+   "blurb": "Place the selected mesh as a shared-mesh instance on one or more locators, centers aligned.",
+   "usage": "Select the mesh, Shift-select the locator(s), then press Alt+Shift+I or use the Locator sidebar panel."
+  },
+  {
+   "name": "srg_locator",
+   "title": "Serie R - Origin + Locator",
+   "category": "Object",
+   "blurb": "Move origins to the geometry center and create a Plain Axes locator for every selected mesh.",
+   "usage": "Select meshes, choose center/name options in the Locator sidebar tab, run the operator or Ctrl+Alt+Shift+O."
   }
  ]
 }
