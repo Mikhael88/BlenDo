@@ -879,6 +879,12 @@ class OO_PT_OptimizePanel(bpy.types.Panel):
 #  Scene Props + Register
 # =========================
 def register():
+    try:
+        from ._legacy_cleanup import cleanup_legacy
+        cleanup_legacy(__name__.rpartition(".")[2] or __name__)
+    except ImportError:
+        pass
+
     bpy.utils.register_class(OO_AddonPreferences)
     bpy.utils.register_class(OO_OT_TestViewport)
     bpy.utils.register_class(OO_OT_RestorePreview)

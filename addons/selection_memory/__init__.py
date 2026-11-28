@@ -287,6 +287,12 @@ def _start_daemon():
     return None
 
 def register():
+    try:
+        from ._legacy_cleanup import cleanup_legacy
+        cleanup_legacy(__name__.rpartition(".")[2] or __name__)
+    except ImportError:
+        pass
+
     for cls in classes:
         bpy.utils.register_class(cls)
     _add_keymaps()

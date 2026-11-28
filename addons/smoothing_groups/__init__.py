@@ -326,6 +326,12 @@ def _install_keymaps():
 
 
 def register():
+    try:
+        from ._legacy_cleanup import cleanup_legacy
+        cleanup_legacy(__name__.rpartition(".")[2] or __name__)
+    except ImportError:
+        pass
+
     for c in _classes:
         bpy.utils.register_class(c)
     _menus.append((bpy.types.VIEW3D_MT_edit_mesh_faces, _menu_faces))

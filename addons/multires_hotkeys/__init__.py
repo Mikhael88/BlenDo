@@ -118,6 +118,12 @@ addon_keymaps = []
 
 
 def register():
+    try:
+        from ._legacy_cleanup import cleanup_legacy
+        cleanup_legacy(__name__.rpartition(".")[2] or __name__)
+    except ImportError:
+        pass
+
     global _preview
     bpy.utils.register_class(MULTIRES_OT_level_up)
     bpy.utils.register_class(MULTIRES_OT_level_down)

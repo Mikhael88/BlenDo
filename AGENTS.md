@@ -50,6 +50,7 @@ EXCLUDED.md        permanent removals (owner decision)
 | `tools/check_all.py` | Integration gate: registers ALL plugins together, scans real keymap collisions, unregisters in reverse → `tools/integration_report.json`. |
 | `tools/build_release.py` | Rebuilds zips + `docs/` assets from `addons/` and `tools/catalog.json`; deletes artifacts of excluded names. |
 | `tools/build_extensions.py` | Builds the Blender extension repository (`docs/extensions/index.json` + zips); CI runs it on every push with an auto-bumped version. |
+| `tools/legacy_cleanup.py` | Injected into every extension as `_legacy_cleanup.py`; on first enable it disables and backs up an older `scripts/addons/` copy of the same addon. |
 | `tools/make_icons.py` | Regenerates every `icons/icon.png` + `tools/contact_sheet.png`. Pure-stdlib rasterizer; one glyph function per plugin in the `GLYPHS` dict. |
 | `tools/catalog.json` | Site data: `repo_url` + per-plugin `{name,title,category,blurb,usage}`. Per-plugin README is the source of truth; keep in sync. |
 | `tools/excluded.json` | Permanent blocklist (rule 1). |

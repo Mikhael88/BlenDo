@@ -401,6 +401,12 @@ _addon_keymaps = []
 
 
 def register():
+    try:
+        from ._legacy_cleanup import cleanup_legacy
+        cleanup_legacy(__name__.rpartition(".")[2] or __name__)
+    except ImportError:
+        pass
+
     bpy.utils.register_class(VIEW3D_OT_select_through_enclosed)
     bpy.utils.register_class(VIEW3D_PT_select_through_enclosed)
     _icon()

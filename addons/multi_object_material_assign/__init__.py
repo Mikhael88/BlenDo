@@ -175,6 +175,12 @@ _originals = {}
 
 
 def register():
+    try:
+        from ._legacy_cleanup import cleanup_legacy
+        cleanup_legacy(__name__.rpartition(".")[2] or __name__)
+    except ImportError:
+        pass
+
     bpy.utils.register_class(MATERIAL_OT_assign_to_all)
     _icon()
     for pname in PANELS_TO_PATCH:

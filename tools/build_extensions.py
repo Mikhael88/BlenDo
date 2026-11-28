@@ -59,6 +59,9 @@ def copy_addon(src, dst, version=None):
                 lines.append(line)
         with open(manifest, "w", encoding="utf-8", newline="\n") as f:
             f.writelines(lines)
+    # First-enable migration: drop a legacy copy installed under scripts/addons/.
+    shutil.copy2(os.path.join(WS, "tools", "legacy_cleanup.py"),
+                 os.path.join(dst, "_legacy_cleanup.py"))
 
 
 def run_blender(blender, args):

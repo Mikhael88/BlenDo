@@ -23,9 +23,9 @@ Updates are offered by Blender's **Check for Updates** (and periodically at star
 *Allow Online Access* is enabled); versions are bumped automatically on each push, so no manual
 re-download is needed.
 
-> If you previously installed a legacy zip via *Add-ons → Install from Disk*, remove or disable
-> that copy first: the legacy add-on and the extension are the same tool and would otherwise
-> register twice.
+> Upgrading from an old zip? Install the extension and enable it once: the legacy copy is
+> disabled and moved to `config/legacy_addon_backup/` automatically (restore it manually if
+> needed). Never enable a legacy copy and its extension at the same time.
 
 ### Install from disk
 

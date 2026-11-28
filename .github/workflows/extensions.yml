@@ -6,6 +6,7 @@ on:
     paths:
       - "addons/**"
       - "tools/build_extensions.py"
+      - "tools/legacy_cleanup.py"
       - ".github/workflows/extensions.yml"
   workflow_dispatch:
 

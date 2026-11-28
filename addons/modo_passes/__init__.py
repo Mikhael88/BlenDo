@@ -15,6 +15,12 @@ _modules = (properties, engine, pattern, render, ui)
 
 
 def register():
+    try:
+        from ._legacy_cleanup import cleanup_legacy
+        cleanup_legacy(__name__.rpartition(".")[2] or __name__)
+    except ImportError:
+        pass
+
     for m in _modules:
         m.register()
 

@@ -684,6 +684,12 @@ classes = [
 ]
 
 def register():
+    try:
+        from ._legacy_cleanup import cleanup_legacy
+        cleanup_legacy(__name__.rpartition(".")[2] or __name__)
+    except ImportError:
+        pass
+
     for cls in classes:
         try: bpy.utils.unregister_class(cls)
         except Exception: pass

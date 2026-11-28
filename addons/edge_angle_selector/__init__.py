@@ -258,6 +258,12 @@ classes = (
 
 
 def register():
+    try:
+        from ._legacy_cleanup import cleanup_legacy
+        cleanup_legacy(__name__.rpartition(".")[2] or __name__)
+    except ImportError:
+        pass
+
     global _preview
     _preview = None
     for c in classes:
