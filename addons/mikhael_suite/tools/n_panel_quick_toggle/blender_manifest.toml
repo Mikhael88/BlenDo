@@ -1,0 +1,11 @@
+schema_version = "1.0.0"
+id = "n_panel_quick_toggle"
+version = "0.2.0"
+name = "N-Panel Quick Toggle"
+tagline = "Disable the add-on that owns a sidebar panel from any button right-click menu"
+maintainer = "Michele Faccoli"
+type = "add-on"
+tags = ["User Interface"]
+blender_version_min = "5.0.0"
+license = ["SPDX:GPL-3.0-or-later"]
+website = "https://mikhael88.github.io/blender-addons/"

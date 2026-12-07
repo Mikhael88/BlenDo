@@ -72,6 +72,20 @@
    "usage": "Create pass variants, apply/discard states, batch render with pattern names."
   },
   {
+   "name": "modo_slice",
+   "title": "MODO Slice",
+   "category": "Mesh",
+   "blurb": "MODO-style interactive viewport slice tool with 2D line positioning, vertex/midpoint snapping, live cut preview and multi-slice.",
+   "usage": "Press Alt+K in Mesh Edit Mode (or open MODO > MODO Slice), place or drag a cut line, press Enter to cut or Space to cut & continue."
+  },
+  {
+   "name": "modo_uv_transform",
+   "title": "MODO UV Transform",
+   "category": "Mesh",
+   "blurb": "Project 3D meshes onto a target mesh via its UV layout with live dual preview, transform controls, and baking.",
+   "usage": "Select a Target mesh, generate the 0..1 UV Guide Plate, project source meshes onto it and bake."
+  },
+  {
    "name": "modo_view_pie",
    "title": "MODO View Pie",
    "category": "3D View",
@@ -93,6 +107,13 @@
    "usage": "Select edge rings in Edit Mode, run Multi Curved Loop Cut, set cut count."
   },
   {
+   "name": "modo_wall_mode",
+   "title": "MODO Wall Mode (Pen)",
+   "category": "Add Curve",
+   "blurb": "Pen-style wall drawing: click a footprint curve on the ground plane to generate a live Geometry Nodes wall.",
+   "usage": "Click Draw Wall in MODO > Wall Mode (or Shift+A > Wall (Pen)), click footprint points on the ground, press Enter or double-click to finish."
+  },
+  {
    "name": "multi_object_material_assign",
    "title": "Multi-Object Material Assign",
    "category": "Material",
@@ -105,6 +126,27 @@
    "category": "Sculpt",
    "blurb": "ZBrush-style multires shortcuts in Sculpt: D / Shift+D level up/down, Ctrl+D subdivide.",
    "usage": "In Sculpt Mode with a Multires modifier: D up, Shift+D down, Ctrl+D subdivide."
+  },
+  {
+   "name": "n_panel_quick_toggle",
+   "title": "N-Panel Quick Toggle",
+   "category": "Interface",
+   "blurb": "Disable the add-on that owns a sidebar panel directly from any button right-click context menu.",
+   "usage": "Right-click any button in an add-on's N-panel and choose Disable Add-on: <Name>."
+  },
+  {
+   "name": "outliner_parent_focus",
+   "title": "Outliner Parent Focus",
+   "category": "Interface",
+   "blurb": "Auto-expands parent hierarchies, isolates selected objects with parents open, and tints parent rows red in the Outliner.",
+   "usage": "Use the Auto, Solo, and Red highlight toggles or click the red parent pill in the Outliner header."
+  },
+  {
+   "name": "qs_command_palette",
+   "title": "QS Command Palette",
+   "category": "Interface",
+   "blurb": "Nuke/Fusion-style fuzzy command palette at the mouse cursor for operators, add-ons, and N-panel tabs.",
+   "usage": "Press Shift+Space in the 3D Viewport, type to search operators, add-ons, or sidebar tabs, and press Enter."
   },
   {
    "name": "quick_camera_gizmo",

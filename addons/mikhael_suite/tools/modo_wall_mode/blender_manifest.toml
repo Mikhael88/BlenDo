@@ -1,0 +1,11 @@
+schema_version = "1.0.0"
+id = "modo_wall_mode"
+version = "1.0.0"
+name = "MODO Wall Mode (Pen)"
+tagline = "Pen-style wall drawing: click a footprint curve on the ground, get a live editable wall"
+maintainer = "Michele Faccoli"
+type = "add-on"
+tags = ["Add Curve", "Modeling"]
+blender_version_min = "5.0.0"
+license = ["SPDX:GPL-3.0-or-later"]
+website = "https://mikhael88.github.io/blender-addons/"

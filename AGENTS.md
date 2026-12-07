@@ -4,7 +4,7 @@ Read this before making any change to this repository.
 
 ## What this is
 
-Monorepo of **21 independent Blender 5.x addons** (tested on 5.3) + a GitHub Pages catalog.
+Monorepo of **27 Blender 5.x tools** packaged in the **Mikhael Addons Suite** (`addons/mikhael_suite/tools/`, tested on 5.3) + a GitHub Pages catalog.
 Owner: Michele Faccoli (GitHub: `Mikhael88`). Docs/UI language: **English**.
 
 - Repo: https://github.com/Mikhael88/blender-addons (public, GPL-3.0)
@@ -122,9 +122,9 @@ Every push to `main` runs `.github/workflows/extensions.yml`, which rebuilds
 - `bpy.utils.script_paths_add` does not exist — the checkers load packages via
   `importlib.util.spec_from_file_location(..., submodule_search_locations=[pkg])`.
 
-## Current status (2026-11-27)
+## Current status (2026-12-07)
 
-- 21/21 plugins PASS individually and registered together; **0 keymap collisions**.
+- 27/27 tools PASS individually and registered together inside `mikhael_suite`; **0 keymap collisions**.
 - Deliberate native-key overrides (documented in each README — keep them):
   Ctrl+Space view pie (`modo_view_pie`), Shift+S MODO pie + Shift+RMB cursor attach
   (`modo_workflow_suite`, toggleable in prefs), 1/2/3 select-mode with memory

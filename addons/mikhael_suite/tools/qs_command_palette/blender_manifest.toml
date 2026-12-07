@@ -1,0 +1,11 @@
+schema_version = "1.0.0"
+id = "qs_command_palette"
+version = "1.0.0"
+name = "QS Command Palette"
+tagline = "Nuke/Fusion-style fuzzy command palette at the cursor (operators, addons, N-panel tabs)"
+maintainer = "Michele Faccoli"
+type = "add-on"
+tags = ["User Interface"]
+blender_version_min = "5.0.0"
+license = ["SPDX:GPL-3.0-or-later"]
+website = "https://mikhael88.github.io/blender-addons/"

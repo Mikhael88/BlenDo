@@ -424,6 +424,54 @@ def g_glb_optimizer_pro(c, a):
     c.line((32,30),(32,52), 1.4, WHITE, 0.45)
     c.poly([(36,16),(24,34),(31,34),(28,48),(42,28),(34,28),(40,16)], a)
 
+def g_modo_slice(c, a):
+    c.poly([(14,16),(46,16),(46,48),(14,48)], WHITE, 0.35)
+    c.dash((10,48),(54,16), 2.4, a, 3.5, 2.0)
+    c.poly([(32,27),(37,32),(32,37),(27,32)], WHITE, 0.95)
+    c.circle((14,44), 3.0, a)
+    c.circle((50,20), 3.0, a)
+
+def g_modo_uv_transform(c, a):
+    c.rect(11,14,18,18, WHITE, 0.45)
+    c.line((17,14),(17,32), 1.2, WHITE, 0.7)
+    c.line((23,14),(23,32), 1.2, WHITE, 0.7)
+    c.line((11,20),(29,20), 1.2, WHITE, 0.7)
+    c.line((11,26),(29,26), 1.2, WHITE, 0.7)
+    c.arrow((31,24),(40,34), 2.2, a, 4.2)
+    c.arc((48,46), 14, math.pi*0.95, math.pi*1.55, 2.8, a, 0.95)
+    c.arc((50,48), 10, math.pi*0.95, math.pi*1.55, 2.0, WHITE, 0.85)
+
+def g_modo_wall_mode(c, a):
+    c.poly([(14,46),(14,20),(34,20),(34,34),(50,34),(50,46)], WHITE, 0.32)
+    c.line((14,46),(14,20), 3.2, a)
+    c.line((14,20),(34,20), 3.2, a)
+    c.line((34,20),(34,34), 3.2, a)
+    c.line((34,34),(50,34), 3.2, a)
+    for pt in ((14,46),(14,20),(34,20),(34,34),(50,34)):
+        c.circle(pt, 2.8, WHITE, 0.95)
+
+def g_outliner_parent_focus(c, a):
+    c.rrect(12,13,40,9,2.5, (0.88, 0.28, 0.28), 0.92)
+    c.line((20,22),(20,46), 2.0, WHITE, 0.65)
+    c.line((20,31),(28,31), 2.0, WHITE, 0.65)
+    c.line((20,45),(28,45), 2.0, WHITE, 0.65)
+    c.rrect(28,27,22,8,2, WHITE, 0.55)
+    c.rrect(28,41,22,8,2, a, 0.9)
+
+def g_qs_command_palette(c, a):
+    c.rrect(11,13,42,10,3, WHITE, 0.85)
+    c.circle((17,18), 2.4, a)
+    c.rrect(11,26,42,24,3, WHITE, 0.25)
+    c.rrect(13,28,38,7,2, a, 0.92)
+    c.rect(14,38,26,3, WHITE, 0.55)
+    c.rect(14,44,32,3, WHITE, 0.4)
+
+def g_n_panel_quick_toggle(c, a):
+    c.rrect(12,12,40,40,4, WHITE, 0.22)
+    c.rrect(32,14,18,36,3, WHITE, 0.48)
+    c.rrect(16,24,20,16,8, a, 0.95)
+    c.circle((29,32), 5.5, WHITE, 0.95)
+
 GLYPHS = {
     "ail_fx": ("object", g_ail_fx),
     "arch_camera_match": ("camera", g_arch_camera_match),
@@ -458,6 +506,12 @@ GLYPHS = {
     "modo_mirror": ("mesh", g_modo_mirror),
     "quick_material_assign": ("mat", g_quick_material_assign),
     "glb_optimizer_pro": ("io", g_glb_optimizer_pro),
+    "modo_slice": ("mesh", g_modo_slice),
+    "modo_uv_transform": ("uv", g_modo_uv_transform),
+    "modo_wall_mode": ("mesh", g_modo_wall_mode),
+    "n_panel_quick_toggle": ("view", g_n_panel_quick_toggle),
+    "outliner_parent_focus": ("view", g_outliner_parent_focus),
+    "qs_command_palette": ("view", g_qs_command_palette),
 }
 
 def main():
@@ -482,7 +536,7 @@ def main():
         base(c)
         fn(c, CAT[cat])
         rgba = c.downsample()
-        d = os.path.join(WS, "addons", name, "icons")
+        d = os.path.join(WS, "addons", "mikhael_suite", "tools", name, "icons")
         os.makedirs(d, exist_ok=True)
         write_png(os.path.join(d, "icon.png"), rgba, N, N)
         # paste into contact sheet (alpha over)
