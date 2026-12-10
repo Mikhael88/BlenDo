@@ -1,11 +1,11 @@
 bl_info = {
     "name": "Outliner Task Color",
     "author": "Michele Faccoli",
-    "version": (1, 0, 0),
+    "version": (1, 1, 0),
     "blender": (5, 3, 0),
     "location": "Outliner > Object context menu > Task Color",
     "description": "Assign persistent workflow colors to objects and display them in the Outliner",
-    "warning": "Stock Blender overlay: ambiguous Outliner rows are skipped",
+    "warning": "MVP overlay: active object and tagged ancestors only",
     "category": "Interface",
 }
 

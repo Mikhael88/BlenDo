@@ -1,6 +1,6 @@
 # Outliner Task Color
 
-Assign one of eight workflow colors to objects from the Outliner context menu. Colors are saved in each object's `outliner_task_color` custom property, survive `.blend` save/reload, and never change viewport `Object.color` or collection tags. The normal Blender 5.3 add-on uses a conservative row overlay; ambiguous rows are skipped instead of receiving a potentially wrong color.
+Assign one of eight workflow colors to objects from the Outliner context menu. Colors are saved in each object's `outliner_task_color` custom property, survive `.blend` save/reload, and never change viewport `Object.color` or collection tags. This MVP paints the selected active object and its tagged ancestors using Blender's native active-row highlight and hierarchy lines; it never guesses rows from object names.
 
 ## Install
 
@@ -13,7 +13,7 @@ Install the **BlenDo** extension zip from `dist/` (or use the auto-updating repo
 3. Click **X / None** to clear the color for the selected objects.
 4. Save the `.blend` to preserve the task colors with the objects.
 
-Multiple selected objects can be colored at once. The active object is used if no selection is available. Non-overridden linked objects are left unchanged.
+Multiple selected objects can be colored at once. The active object is used if no selection is available. Select an object to display its assigned row color; tagged parent rows are also shown when their hierarchy can be verified. Non-overridden linked objects are left unchanged.
 
 ## Hotkeys
 
@@ -29,7 +29,7 @@ Multiple selected objects can be colored at once. The active object is used if n
 
 ## Known limitations
 
-- Stock Blender does not expose Outliner tree rows to add-ons. This tool identifies visible rows from framebuffer content and label widths, **View Layer** and **Scenes** display modes only.
-- Collapsing, filtering, scrolling, and sorting are supported only when visible labels remain unambiguous. Ambiguous label widths, clipped names, expanded object-data subrows, unusual UI scaling, and atypical Outliner layouts may cause rows to be skipped. Object-data subrows with the same visible label can inherit their object's tint.
-- This is not equivalent to a native Outliner renderer; selected/hover/drag themes and multiple Outliner layouts require GUI verification.
+- This MVP paints only the selected active object and its tagged ancestors, in **View Layer** and **Scenes** display modes. Inactive unrelated objects retain their saved task properties but are intentionally not painted yet.
+- Row identity comes from Blender's native active-row highlight and hierarchy lines, not labels. If filtering, collapsing, scrolling, an unusual theme, or an atypical layout prevents reliable detection, rows are skipped.
+- This is not equivalent to a native Outliner renderer; multiple Outliner layouts and themes still require GUI verification.
 - Outliner Parent Focus may draw over task colors when both tools are enabled; disable **Red highlight** if overlapping tints are undesirable.
