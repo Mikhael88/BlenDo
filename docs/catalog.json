@@ -145,7 +145,7 @@
    "name": "outliner_task_color",
    "title": "Outliner Task Color",
    "category": "Interface",
-   "blurb": "Assign eight persistent object workflow colors, displayed as conservative row tints in the stock Blender Outliner.",
+   "blurb": "Assign eight persistent object workflow colors that stay visible in the Outliner even when deselected.",
    "usage": "Right-click an object in the Outliner and choose a swatch under Task Color; choose None to clear."
   },
   {

@@ -1,6 +1,6 @@
 schema_version = "1.0.0"
 id = "outliner_task_color"
-version = "1.1.0"
+version = "1.2.0"
 name = "Outliner Task Color"
 tagline = "Assign eight persistent workflow colors to objects and display them in the Outliner"
 maintainer = "Michele Faccoli"

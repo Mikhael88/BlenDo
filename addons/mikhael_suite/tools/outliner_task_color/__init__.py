@@ -1,11 +1,10 @@
 bl_info = {
     "name": "Outliner Task Color",
     "author": "Michele Faccoli",
-    "version": (1, 1, 0),
+    "version": (1, 2, 0),
     "blender": (5, 3, 0),
     "location": "Outliner > Object context menu > Task Color",
     "description": "Assign persistent workflow colors to objects and display them in the Outliner",
-    "warning": "MVP overlay: active object and tagged ancestors only",
     "category": "Interface",
 }
 
@@ -48,11 +47,23 @@ class OUTLINER_OT_task_color_set(Operator):
 
     @classmethod
     def poll(cls, context):
-        return context.active_object is not None
+        if context.active_object is not None:
+            return True
+        return any(
+            isinstance(item, bpy.types.Object)
+            for item in (getattr(context, "selected_ids", ()) or ())
+        )
 
     def execute(self, context):
         selected = list(getattr(context, "selected_objects", ()) or ())
-        objects = selected or [context.active_object]
+        if not selected:
+            selected = [
+                item for item in (getattr(context, "selected_ids", ()) or ())
+                if isinstance(item, bpy.types.Object)
+            ]
+        objects = selected or (
+            [context.active_object] if context.active_object is not None else []
+        )
         editable = [
             obj for obj in objects
             if obj.library is None or obj.override_library is not None

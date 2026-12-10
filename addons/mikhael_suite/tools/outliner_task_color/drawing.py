@@ -1,244 +1,324 @@
-"""Outliner colors anchored to Blender's native active-row highlight.
+"""Outliner task color overlay using Blender's live Outliner tree layout.
 
-This MVP intentionally paints only the active object and its tagged ancestors.
-It uses the same framebuffer/tree-line navigation as Outliner Parent Focus;
-names and text measurements are never used to identify rows.
+Reads Blender 5.3's SpaceOutliner runtime TreeElement list safely via guarded
+read-only ctypes access so every visible tagged object row stays tinted whether
+selected or deselected, across scrolling, collapsing, filtering, and UI scales.
 """
+import ctypes
+import sys
+
 import bpy
 import gpu
 from gpu_extras.batch import batch_for_shader
 
 
 _PROPERTY = "outliner_task_color"
-_SUPPORTED_MODES = {'VIEW_LAYER', 'SCENES'}
+_SUPPORTED_MODES = {'VIEW_LAYER', 'SCENES', 'ORPHAN_DATA', 'LIBRARIES'}
+
+# Verified against Blender 5.3.0 SDNA & source/blender/editors/space_outliner/
+_SPACE_SEARCH_FLAGS_OFFSET = 272
+_SPACE_RUNTIME_OFFSET = 296
+_SO_SEARCH_RECURSIVE = 1 << 2
+_TSE_SOME_ID = 0
+_TSE_CLOSED = 1 << 0
+_TSE_CHILDSEARCH = 1 << 3
+_TE_ICONROW = 1 << 1
+_ID_OB = ord('O') | (ord('B') << 8)  # 0x424F
+_OL_Y_OFFSET = 2
+_MAX_NODES = 25000
+
+_MIN_VALID_ADDR = 0x10000
+_MEM_COMMIT = 0x1000
+_PAGE_READABLE_MASK = 0xEE
+_PAGE_BLOCKED_MASK = 0x101
 
 
-def _bytes(buffer):
-    try:
-        return memoryview(buffer).cast('B').tobytes()
-    except Exception:
-        return bytes(buffer)
+class _ListBase(ctypes.Structure):
+    _fields_ = [
+        ("first", ctypes.c_void_p),
+        ("last", ctypes.c_void_p),
+    ]
 
 
-def _l1_rgb(data, index, target):
-    return (
-        abs(data[index] / 255.0 - target[0])
-        + abs(data[index + 1] / 255.0 - target[1])
-        + abs(data[index + 2] / 255.0 - target[2])
-    )
+class _TreeStoreElem(ctypes.Structure):
+    _fields_ = [
+        ("type", ctypes.c_short),
+        ("nr", ctypes.c_short),
+        ("flag", ctypes.c_short),
+        ("used", ctypes.c_short),
+        ("id", ctypes.c_void_p),
+    ]
 
 
-def _active_row_span(column, height, target, tolerance=0.14):
-    best = None
-    best_length = 0
-    start = None
-    for y in range(height):
-        if _l1_rgb(column, y * 4, target) < tolerance:
-            if start is None:
-                start = y
-        elif start is not None:
-            if y - start > best_length:
-                best_length = y - start
-                best = (start, y - 1)
-            start = None
-    if start is not None and height - start > best_length:
-        best_length = height - start
-        best = (start, height - 1)
-    return best if best is not None and best_length >= 6 else None
+class _TreeElement(ctypes.Structure):
+    _fields_ = [
+        ("next", ctypes.c_void_p),
+        ("prev", ctypes.c_void_p),
+        ("parent", ctypes.c_void_p),
+        ("abstract_element", ctypes.c_void_p),
+        ("subtree", _ListBase),
+        ("xs", ctypes.c_int),
+        ("ys", ctypes.c_int),
+        ("store_elem", ctypes.c_void_p),
+        ("flag", ctypes.c_int),
+        ("index", ctypes.c_short),
+        ("idcode", ctypes.c_short),
+        ("xend", ctypes.c_short),
+        ("name", ctypes.c_char_p),
+        ("directdata", ctypes.c_void_p),
+    ]
 
 
-def _bar_x_bounds(row, width, target, tolerance=0.16):
-    first = None
-    last = None
-    for x in range(width):
-        if _l1_rgb(row, x * 4, target) < tolerance:
-            if first is None:
-                first = x
-            last = x
-    if first is None:
-        return None
-    return max(0, first - 1), min(width, last + 2)
+class _SpaceOutlinerRuntime(ctypes.Structure):
+    _fields_ = [
+        ("tree_display", ctypes.c_void_p),
+        ("tree_hash", ctypes.c_void_p),
+        ("tree", _ListBase),
+    ]
 
 
-def _row_height(region, scale):
-    try:
-        _, y0 = region.view2d.view_to_region(0, 0, clip=False)
-        _, y1 = region.view2d.view_to_region(0, -20, clip=False)
-        measured = abs(int(round(y0 - y1)))
-        if 10 <= measured <= 80:
-            return measured
-    except Exception:
-        pass
-    return max(16, int(round(20 * scale)))
+if sys.platform == "win32" and ctypes.sizeof(ctypes.c_void_p) == 8:
+    class _MEMORY_BASIC_INFORMATION(ctypes.Structure):
+        _fields_ = [
+            ("BaseAddress", ctypes.c_void_p),
+            ("AllocationBase", ctypes.c_void_p),
+            ("AllocationProtect", ctypes.c_uint32),
+            ("PartitionId", ctypes.c_uint16),
+            ("RegionSize", ctypes.c_size_t),
+            ("State", ctypes.c_uint32),
+            ("Protect", ctypes.c_uint32),
+            ("Type", ctypes.c_uint32),
+        ]
+
+    _kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    _VirtualQuery = _kernel32.VirtualQuery
+    _VirtualQuery.argtypes = [
+        ctypes.c_void_p,
+        ctypes.POINTER(_MEMORY_BASIC_INFORMATION),
+        ctypes.c_size_t,
+    ]
+    _VirtualQuery.restype = ctypes.c_size_t
+else:
+    _MEMORY_BASIC_INFORMATION = None
+    _VirtualQuery = None
 
 
-def _object_chain(active):
-    chain = []
-    visited = set()
-    obj = active
-    while obj is not None and obj not in visited:
-        chain.append(obj)
-        visited.add(obj)
-        obj = obj.parent
-    return chain
+class _MemoryGuard:
+    """Per-frame Win32 VirtualQuery guard with readable-range caching."""
+
+    def __init__(self):
+        self._segments = []
+
+    def is_readable(self, addr, size):
+        if not addr or addr < _MIN_VALID_ADDR:
+            return False
+        if size >= 8 and (addr & 7) != 0:
+            return False
+        end = addr + size
+        for seg_start, seg_end in self._segments:
+            if seg_start <= addr and end <= seg_end:
+                return True
+        if _VirtualQuery is None:
+            return True
+        mbi = _MEMORY_BASIC_INFORMATION()
+        if _VirtualQuery(ctypes.c_void_p(addr), ctypes.byref(mbi), ctypes.sizeof(mbi)) == 0:
+            return False
+        if mbi.State != _MEM_COMMIT:
+            return False
+        if (mbi.Protect & _PAGE_READABLE_MASK) == 0:
+            return False
+        if (mbi.Protect & _PAGE_BLOCKED_MASK) != 0:
+            return False
+        base = mbi.BaseAddress or 0
+        seg_end = base + mbi.RegionSize
+        if end > seg_end:
+            return False
+        self._segments.append((base, seg_end))
+        return True
+
+    def read_struct(self, addr, cls):
+        if not self.is_readable(addr, ctypes.sizeof(cls)):
+            return None
+        return cls.from_address(addr)
+
+    def read_u8(self, addr):
+        if not self.is_readable(addr, 1):
+            return None
+        return ctypes.c_ubyte.from_address(addr).value
+
+    def read_ptr(self, addr):
+        if not self.is_readable(addr, ctypes.sizeof(ctypes.c_void_p)):
+            return None
+        return ctypes.c_void_p.from_address(addr).value or 0
 
 
 def _tag(obj):
     value = obj.get(_PROPERTY, -1)
+    if isinstance(value, bool):
+        return None
     return value if isinstance(value, int) and 0 <= value <= 7 else None
 
 
-def _tree_line_parents(
-    strip, width, height, fill_bottom, fill_top, row_height, scale,
-    bar_left, active_rgb, max_ancestors,
-):
-    """Return immediate-parent-first offsets using native hierarchy lines."""
-    if width <= 20 or height <= row_height or row_height <= 4 or max_ancestors <= 0:
-        return []
-    y_middle = max(0, min(height - 1, (fill_bottom + fill_top) // 2))
-    scan_start = min(width - 1, bar_left + max(6, int(round(8 * scale))))
-    required = max(5, int(round(6 * scale)))
-    non_active = 0
-    content_start = width
-    for x in range(scan_start, width):
-        index = (y_middle * width + x) * 4
-        if _l1_rgb(strip, index, active_rgb) >= 0.14:
-            non_active += 1
-            if non_active >= required:
-                content_start = x - required + 1
-                break
-        else:
-            non_active = 0
+def _read_tree_rows(context, space, region, height, tagged_ptrs, scale):
+    if bpy.app.version[:2] != (5, 3):
+        return [], 0, 0
+    guard = _MemoryGuard()
+    space_ptr = space.as_pointer()
+    search_flags = guard.read_u8(space_ptr + _SPACE_SEARCH_FLAGS_OFFSET)
+    rt_ptr = guard.read_ptr(space_ptr + _SPACE_RUNTIME_OFFSET)
+    if search_flags is None or not rt_ptr:
+        return [], 0, 0
 
-    line_max = max(scan_start, content_start - max(12, int(round(15 * scale))))
-    min_hits = max(3, int(round(4 * scale)))
-    raw_columns = []
-    for x in range(scan_start, line_max):
-        hits = 0
-        for y in range(max(0, fill_bottom + 1), min(height, fill_top)):
-            index = (y * width + x) * 4
-            r = strip[index] / 255.0
-            g = strip[index + 1] / 255.0
-            b = strip[index + 2] / 255.0
-            if abs(r - g) < 0.05 and abs(g - b) < 0.05 and r > 0.27:
-                hits += 1
-        if hits >= min_hits:
-            raw_columns.append(x)
-    if not raw_columns:
-        return []
+    rt = guard.read_struct(rt_ptr, _SpaceOutlinerRuntime)
+    if rt is None or not rt.tree.first:
+        return [], 0, 0
 
-    lines = []
-    group = [raw_columns[0]]
-    for x in raw_columns[1:]:
-        if x - group[-1] <= 2:
-            group.append(x)
-        else:
-            lines.append(group[-1])
-            group = [x]
-    lines.append(group[-1])
+    first_te = guard.read_struct(rt.tree.first, _TreeElement)
+    last_te = guard.read_struct(rt.tree.last, _TreeElement) if rt.tree.last else None
+    if first_te is None or last_te is None:
+        return [], 0, 0
+    if (first_te.prev or 0) != 0 or (last_te.next or 0) != 0:
+        return [], 0, 0
 
-    offsets = []
-    row_start = 1
-    negative_0 = max(2, int(round(4 * scale)))
-    negative_1 = max(1, int(round(2 * scale)))
-    positive_0 = max(1, int(round(2 * scale)))
-    positive_1 = max(3, int(round(6 * scale)))
-    icon_0 = max(7, int(round(11 * scale)))
-    icon_1 = max(icon_0 + 4, int(round(17 * scale)))
-    padding = max(2, int(round(3 * scale)))
-    min_pixels = max(8, int(round(12 * scale)))
-    background_x = min(width - 1, bar_left + max(3, int(round(4 * scale))))
+    searching = (search_flags & _SO_SEARCH_RECURSIVE) != 0
+    est_row_h = max(10.0, 20.0 * scale)
+    try:
+        _, view_ymin = region.view2d.region_to_view(0, 0)
+        _, view_ymax = region.view2d.region_to_view(0, height)
+    except Exception:
+        return [], 0, 0
 
-    for line_x in reversed(lines):
-        if len(offsets) >= max_ancestors:
-            break
-        probes = [
-            x for x in (
-                list(range(line_x - negative_0, line_x - negative_1 + 1))
-                + list(range(line_x + positive_0, line_x + positive_1 + 1))
-                + list(range(line_x + icon_0, line_x + icon_1 + 1))
-            ) if 0 <= x < width
-        ]
-        if not probes:
+    stack = [rt.tree.first]
+    seen = set()
+    row_idx = 0
+    tagged_rows = []
+    onscreen_samples = []
+    row_h = None
+    top_y = None
+    prev_sample = None
+
+    while stack and len(seen) < _MAX_NODES:
+        ptr = stack.pop()
+        if not ptr or ptr in seen:
             continue
-        found = None
-        offset = row_start
-        while True:
-            row_0 = offset * row_height
-            row_1 = row_0 + row_height
-            if row_1 > height:
-                break
-            middle = min(height - 1, (row_0 + row_1) // 2)
-            index = (middle * width + background_x) * 4
-            background = tuple(strip[index + channel] / 255.0 for channel in range(3))
-            non_background = 0
-            for y in range(row_0 + padding, max(row_0 + padding + 1, row_1 - padding)):
-                for x in probes:
-                    if _l1_rgb(strip, (y * width + x) * 4, background) > 0.16:
-                        non_background += 1
-            if non_background >= min_pixels:
-                found = offset
-                break
-            offset += 1
-        if found is None:
-            break
-        offsets.append(found)
-        row_start = found + 1
-    return offsets
+        seen.add(ptr)
+
+        te = guard.read_struct(ptr, _TreeElement)
+        if te is None or not te.store_elem:
+            continue
+        tse = guard.read_struct(te.store_elem, _TreeStoreElem)
+        if tse is None:
+            continue
+
+        if (te.flag & _TE_ICONROW) == 0:
+            if (
+                te.ys != 0
+                and (view_ymin - 2.0 * est_row_h) <= te.ys <= (view_ymax + est_row_h)
+            ):
+                sample = (row_idx, te.ys)
+                onscreen_samples.append(sample)
+                if row_h is None and prev_sample is not None and prev_sample[0] + 1 == row_idx:
+                    diff = prev_sample[1] - te.ys
+                    if 10 <= diff <= 80:
+                        row_h = diff
+                        top_y = te.ys + (row_idx + 1) * row_h
+                prev_sample = sample
+
+            if (
+                tse.type == _TSE_SOME_ID
+                and te.idcode == _ID_OB
+                and tse.id
+                and tse.id in tagged_ptrs
+            ):
+                tagged_rows.append((row_idx, tagged_ptrs[tse.id]))
+
+            row_idx += 1
+
+        if te.next:
+            stack.append(te.next)
+
+        is_open = (
+            (tse.flag & _TSE_CLOSED) == 0
+            or (searching and (tse.flag & _TSE_CHILDSEARCH) != 0)
+        )
+        if is_open and te.subtree.first:
+            stack.append(te.subtree.first)
+
+    if not tagged_rows:
+        return [], 0, 0
+
+    if row_h is None:
+        if onscreen_samples and onscreen_samples[0][0] == 0:
+            candidate = -onscreen_samples[0][1] - _OL_Y_OFFSET
+            if 10 <= candidate <= 80:
+                row_h = candidate
+        if row_h is None:
+            row_h = max(10, int(round(20.0 * scale)))
+
+    if top_y is None:
+        if onscreen_samples:
+            s_idx, s_ys = onscreen_samples[0]
+            top_y = s_ys + (s_idx + 1) * row_h
+        else:
+            top_y = -_OL_Y_OFFSET
+
+    return tagged_rows, row_h, top_y
 
 
-def _visible_tag_rows(context, framebuffer, vx, vy, width, height, scale):
-    active = context.view_layer.objects.active
-    if active is None or active not in context.selected_objects:
+def _visible_tag_rows(context, width, height):
+    space = getattr(context, "space_data", None)
+    region = getattr(context, "region", None)
+    if space is None or region is None:
         return []
-    chain = _object_chain(active)
-    if not any(_tag(obj) is not None for obj in chain):
-        return []
 
-    theme = context.preferences.themes[0].outliner
-    x_column = min(width - 1, max(1, int(round(8 * scale))))
-    column = _bytes(framebuffer.read_color(vx + x_column, vy, 1, height, 4, 0, 'UBYTE'))
-    match_rgb = tuple(theme.active)
-    span = _active_row_span(column, height, match_rgb)
-    if span is None:
-        match_rgb = tuple(theme.selected_highlight)
-        span = _active_row_span(column, height, match_rgb)
-    if span is None:
-        return []
-
-    fill_bottom, fill_top = span
-    bottom = max(0, fill_bottom - 1)
-    top = min(height - 1, fill_top + 1)
-    middle = (fill_bottom + fill_top) // 2
-    row = _bytes(framebuffer.read_color(vx, vy + middle, width, 1, 4, 0, 'UBYTE'))
-    bounds = _bar_x_bounds(row, width, match_rgb)
-    if bounds is None:
-        return []
-    bar_left, bar_right = bounds
-    row_height = _row_height(context.region, scale)
-
-    offsets = []
-    if len(chain) > 1:
-        strip_width = min(width, int(round(360 * scale)))
-        strip_height = height - bottom
-        if strip_height > row_height:
-            strip = _bytes(framebuffer.read_color(
-                vx, vy + bottom, strip_width, strip_height, 4, 0, 'UBYTE'))
-            offsets = _tree_line_parents(
-                strip, strip_width, strip_height,
-                fill_bottom - bottom, fill_top - bottom,
-                row_height, scale, bar_left, match_rgb, len(chain) - 1)
-
-    rows = []
-    if _tag(active) is not None:
-        rows.append((bottom, top + 1, _tag(active), bar_left, bar_right))
-    for obj, offset in zip(chain[1:], offsets):
+    tagged_ptrs = {}
+    for obj in bpy.data.objects:
         tag = _tag(obj)
         if tag is not None:
-            rows.append((bottom + offset * row_height,
-                         top + offset * row_height + 1,
-                         tag, bar_left, bar_right))
+            tagged_ptrs[obj.as_pointer()] = tag
+    if not tagged_ptrs:
+        return []
+
+    prefs = context.preferences.system
+    scale = float(prefs.ui_scale) * float(getattr(prefs, "pixel_size", 1.0))
+    tagged_rows, row_h, top_y = _read_tree_rows(
+        context, space, region, height, tagged_ptrs, scale)
+    if not tagged_rows or row_h <= 0:
+        return []
+
+    ufac = max(1.0, row_h / 20.0)
+    pad_x = max(2.0, round(3.0 * scale))
+    x0 = pad_x
+    x1 = float(width) - pad_x
+    if x1 <= x0:
+        return []
+
+    rows = []
+    for row_idx, tag in tagged_rows:
+        row_y = top_y - (row_idx + 1) * row_h
+        try:
+            _, py0 = region.view2d.view_to_region(0.0, row_y + ufac, clip=False)
+            _, py1 = region.view2d.view_to_region(0.0, row_y + row_h - ufac, clip=False)
+        except Exception:
+            continue
+        if py1 <= 0.0 or py0 >= float(height):
+            continue
+        bottom = max(0.0, float(py0))
+        top = min(float(height), float(py1))
+        if top <= bottom:
+            continue
+        rows.append((bottom, top, tag, x0, x1))
     return rows
+
+
+def _draw_rect(shader, left, bottom, right, top, rgba):
+    vertices = ((left, bottom), (right, bottom), (right, top), (left, top))
+    batch = batch_for_shader(
+        shader, 'TRIS', {"pos": vertices},
+        indices=((0, 1, 2), (0, 2, 3)),
+    )
+    shader.uniform_float("color", rgba)
+    batch.draw(shader)
 
 
 def draw_outliner_colors():
@@ -250,32 +330,24 @@ def draw_outliner_colors():
     if space.display_mode not in _SUPPORTED_MODES:
         return
     try:
-        vx, vy, width, height = gpu.state.viewport_get()
+        _vx, _vy, width, height = gpu.state.viewport_get()
         if width < 60 or height < 40:
             return
-        framebuffer = gpu.state.active_framebuffer_get()
-        scale = context.preferences.system.ui_scale
-        rows = _visible_tag_rows(
-            context, framebuffer, vx, vy, width, height, scale)
+        rows = _visible_tag_rows(context, width, height)
         if not rows:
             return
-        colors = context.preferences.themes[0].collection_color
+        prefs = context.preferences
+        colors = prefs.themes[0].collection_color
+        scale = float(prefs.system.ui_scale) * float(getattr(prefs.system, "pixel_size", 1.0))
+        accent_w = max(3.0, round(3.0 * scale))
         shader = gpu.shader.from_builtin('UNIFORM_COLOR')
+        shader.bind()
         gpu.state.blend_set('ALPHA')
         for bottom, top, tag, left, right in rows:
-            if bottom >= height or top <= 0:
-                continue
-            bottom = max(0, bottom)
-            top = min(height, top)
-            rgba = tuple(colors[tag].color[:3]) + (0.26,)
-            vertices = ((left, bottom), (right, bottom),
-                        (right, top), (left, top))
-            batch = batch_for_shader(
-                shader, 'TRIS', {"pos": vertices},
-                indices=((0, 1, 2), (0, 2, 3)))
-            shader.bind()
-            shader.uniform_float("color", rgba)
-            batch.draw(shader)
+            rgb = tuple(colors[tag].color[:3])
+            _draw_rect(shader, left, bottom, right, top, rgb + (0.24,))
+            accent_right = min(right, left + accent_w)
+            _draw_rect(shader, left, bottom, accent_right, top, rgb + (0.90,))
     except Exception:
         return
     finally:
