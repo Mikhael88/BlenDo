@@ -8,7 +8,7 @@
       "id": "mikhael_suite",
       "name": "BlenDo",
       "tagline": "MODO-style workflow tools for Blender \u2014 toggle what you need",
-      "version": "1.0.9",
+      "version": "1.0.10",
       "type": "add-on",
       "maintainer": "Michele Faccoli",
       "license": [
@@ -19,9 +19,9 @@
       "tags": [
         "Modeling"
       ],
-      "archive_url": "./mikhael_suite-1.0.9.zip",
-      "archive_size": 313248,
-      "archive_hash": "sha256:95d27124263a9dfbf4202498c90f85e4cac0080fd9b5695af1add2f969250c2b"
+      "archive_url": "./mikhael_suite-1.0.10.zip",
+      "archive_size": 319282,
+      "archive_hash": "sha256:3b1b1001c4784a4c23e2bdb34a4bb37d5989e6fb64510d1cca47adaf1476e5d8"
     }
   ]
 }
