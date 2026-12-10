@@ -7,7 +7,7 @@ flip, shading, and smooth/poly splines remain non-destructive.
 
 ## Install
 
-Included in the **Mikhael Addons Suite** (recommended), or install standalone:
+Included in the **BlenDo** (recommended), or install standalone:
 
 1. Download this folder (or `modo_wall_mode.zip`).
 2. In Blender: `Edit > Preferences > Add-ons > Install from Disk...` and pick the zip.

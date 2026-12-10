@@ -19,7 +19,7 @@ def disable_legacy_tools(tool_ids, own_module):
         try:
             import addon_utils
             addon_utils.disable(name, default_set=False)
-            print(f"Mikhael Addons Suite: disabled legacy '{name}' "
+            print(f"BlenDo: disabled legacy '{name}' "
                   "(replaced by the suite)")
         except Exception as ex:
-            print(f"Mikhael Addons Suite: could not disable '{name}': {ex}")
+            print(f"BlenDo: could not disable '{name}': {ex}")

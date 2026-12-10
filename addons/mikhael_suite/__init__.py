@@ -1,5 +1,5 @@
-# Mikhael Addons Suite: all Mikhael88 blender-addons tools in one
-# extension, each toggleable live from the suite preferences.
+# BlenDo: MODO-style workflow tools for Blender in one
+# extension, each toggleable live from the extension preferences.
 import bpy
 from bpy.props import BoolProperty
 from bpy.types import AddonPreferences

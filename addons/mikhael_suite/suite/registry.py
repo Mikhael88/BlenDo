@@ -1,4 +1,4 @@
-"""Tool registry for the Mikhael Addons Suite.
+"""Tool registry for BlenDo.
 
 Each tool is a self-contained package under ``tools/`` that keeps the
 ``blender_manifest.toml`` of its former standalone extension as metadata.

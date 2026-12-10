@@ -1,11 +1,11 @@
 schema_version = "1.0.0"
 id = "mikhael_suite"
 version = "1.0.0"
-name = "Mikhael Addons Suite"
-tagline = "All Mikhael88 workflow tools in one, toggle what you need"
+name = "BlenDo"
+tagline = "MODO-style workflow tools for Blender — toggle what you need"
 maintainer = "Michele Faccoli"
 type = "add-on"
 tags = ["Modeling"]
 blender_version_min = "5.0.0"
 license = ["SPDX:GPL-3.0-or-later"]
-website = "https://mikhael88.github.io/blender-addons/"
+website = "https://mikhael88.github.io/BlenDo/"

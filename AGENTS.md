@@ -4,11 +4,11 @@ Read this before making any change to this repository.
 
 ## What this is
 
-Monorepo of **27 Blender 5.x tools** packaged in the **Mikhael Addons Suite** (`addons/mikhael_suite/tools/`, tested on 5.3) + a GitHub Pages catalog.
+Monorepo of **27 Blender 5.x tools** packaged in **BlenDo** (technical extension ID and folder: `mikhael_suite` under `addons/mikhael_suite/tools/` for in-place updates; tested on 5.3) + a GitHub Pages catalog.
 Owner: Michele Faccoli (GitHub: `Mikhael88`). Docs/UI language: **English**.
 
-- Repo: https://github.com/Mikhael88/blender-addons (public, GPL-3.0)
-- Pages site: https://mikhael88.github.io/blender-addons/ — served from `docs/` on `main`; every push rebuilds it automatically
+- Repo: https://github.com/Mikhael88/BlenDo (public, GPL-3.0)
+- Pages site: https://mikhael88.github.io/BlenDo/ — served from `docs/` on `main`; every push rebuilds it automatically
 - Local workspace: `C:\Users\morga\Documents\blender-addons`
 
 ## Hard rules

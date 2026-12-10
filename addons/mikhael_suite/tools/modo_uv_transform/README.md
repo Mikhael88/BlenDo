@@ -7,7 +7,7 @@ non-destructive baking.
 
 ## Install
 
-Included in the **Mikhael Addons Suite** (recommended), or install standalone:
+Included in the **BlenDo** (recommended), or install standalone:
 
 1. Download this folder (or `modo_uv_transform.zip`).
 2. In Blender: `Edit > Preferences > Add-ons > Install from Disk...` and pick the zip.

@@ -5,7 +5,7 @@ extension to see **Disable Add-on: \<Name\>** directly in the button context men
 
 ## Install
 
-Included in the **Mikhael Addons Suite** (recommended), or install standalone:
+Included in the **BlenDo** (recommended), or install standalone:
 
 1. Download this folder (or `n_panel_quick_toggle.zip`).
 2. In Blender: `Edit > Preferences > Add-ons > Install from Disk...` and pick the zip.
@@ -29,4 +29,4 @@ No default hotkey. Integrates into Blender's button right-click context menu (`U
 ## Known limitations
 
 - Panels are hooked once during `register()`. Add-ons enabled *after* N-Panel Quick Toggle are not hooked until you disable and re-enable N-Panel Quick Toggle.
-- All tools bundled inside the **Mikhael Addons Suite** share the suite module, so disabling from one suite panel would disable the whole suite; use the suite's Preferences checkboxes to toggle individual suite tools.
+- All tools bundled inside the **BlenDo** share the suite module, so disabling from one suite panel would disable the whole suite; use the suite's Preferences checkboxes to toggle individual suite tools.

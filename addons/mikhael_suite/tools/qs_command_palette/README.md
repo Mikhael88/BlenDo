@@ -6,7 +6,7 @@ with persistent frequency + recency history stored in Blender's user config dire
 
 ## Install
 
-Included in the **Mikhael Addons Suite** (recommended), or install standalone:
+Included in the **BlenDo** (recommended), or install standalone:
 
 1. Download this folder (or `qs_command_palette.zip`).
 2. In Blender: `Edit > Preferences > Add-ons > Install from Disk...` and pick the zip.

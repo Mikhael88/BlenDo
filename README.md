@@ -1,27 +1,27 @@
-# Blender Addons
+# BlenDo
 
 A collection of independent workflow tools for **Blender 5.x** (tested on 5.3), built around
 MODO-style modeling habits, architectural camera work, sculpting shortcuts, render passes and
 optimized asset export.
 
-All tools ship inside one extension, the **Mikhael Addons Suite**: install it once and flag
+All tools ship inside one extension, **BlenDo**: install it once and flag
 the tools you want in its Preferences — each flag toggles the tool live. New tools land inside
 the suite, so future updates arrive through the same extension.
 
-Browse the catalog with icons and usage notes on the **[GitHub Pages site](https://mikhael88.github.io/blender-addons/)**,
+Browse the catalog with icons and usage notes on the **[GitHub Pages site](https://mikhael88.github.io/BlenDo/)**,
 or use the table below.
 
 ## Install
 
 ### Auto-updating extension repository (recommended)
 
-Every push to `main` rebuilds the **Mikhael Addons Suite** extension and publishes a repository
+Every push to `main` rebuilds the **BlenDo** extension and publishes a repository
 index on the Pages site. Add it once, then install and update from inside Blender:
 
 1. **Edit → Preferences → Extensions**.
 2. Open the **Repositories** dropdown (top right) → **Add Remote Repository…**
-3. URL: `https://mikhael88.github.io/blender-addons/extensions/index.json`
-4. Click **Add Repository**, then install **Mikhael Addons Suite** from the Extensions list.
+3. URL: `https://mikhael88.github.io/BlenDo/extensions/index.json`
+4. Click **Add Repository**, then install **BlenDo** from the Extensions list.
 
 Updates are offered by Blender's **Check for Updates** (and periodically at startup when
 *Allow Online Access* is enabled); versions are bumped automatically on each push, so no manual
