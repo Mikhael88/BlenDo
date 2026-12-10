@@ -480,6 +480,16 @@ def g_n_panel_quick_toggle(c, a):
     c.rrect(16,24,20,16,8, a, 0.95)
     c.circle((29,32), 5.5, WHITE, 0.95)
 
+def g_selection_ux(c, a):
+    # dashed front occluder + highlighted back target + through-pick ray
+    c.rrect(24,22,28,28,3, a, 0.88)
+    c.dash((12,12),(38,12), 1.8, WHITE, 3.0, 2.2, 0.75)
+    c.dash((38,12),(38,38), 1.8, WHITE, 3.0, 2.2, 0.75)
+    c.dash((38,38),(12,38), 1.8, WHITE, 3.0, 2.2, 0.75)
+    c.dash((12,38),(12,12), 1.8, WHITE, 3.0, 2.2, 0.75)
+    c.arrow((10,54),(34,34), 2.4, WHITE, 4.2, 0.95)
+    c.circle((36,33), 3.0, WHITE, 0.95)
+
 GLYPHS = {
     "ail_fx": ("object", g_ail_fx),
     "arch_camera_match": ("camera", g_arch_camera_match),
@@ -504,6 +514,7 @@ GLYPHS = {
     "sculpt_alt_invert": ("sculpt", g_sculpt_alt_invert),
     "select_through_enclosed": ("view", g_select_through_enclosed),
     "selection_memory": ("mesh", g_selection_memory),
+    "selection_ux": ("view", g_selection_ux),
     "smoothing_groups": ("mesh", g_smoothing_groups),
     "srg_geometry_tags": ("object", g_srg_geometry_tags),
     "srg_hierarchy": ("object", g_srg_hierarchy),

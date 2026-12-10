@@ -69,6 +69,7 @@ re-download is needed.
 | Real World UV Scale | UV | Scale UVs to real-world size from area or edge reference | [read](addons/mikhael_suite/tools/real_world_uv_scale/README.md) |
 | Select Through Enclosed | 3D View | Box/circle/lasso select-through of fully enclosed elements | [read](addons/mikhael_suite/tools/select_through_enclosed/README.md) |
 | Selection Memory | Mesh | Per-mode selection memory on 1/2/3, MODO-style | [read](addons/mikhael_suite/tools/selection_memory/README.md) |
+| Selection UX | 3D View | Select/deselect through with transient X-Ray and active/inactive display | [read](addons/mikhael_suite/tools/selection_ux/README.md) |
 | Smoothing Groups | Mesh | Per-face smoothing groups → sharp edges, Ctrl+Shift+G | [read](addons/mikhael_suite/tools/smoothing_groups/README.md) |
 
 Retired duplicates and excluded third-party addons are documented in [RETIRED.md](RETIRED.md).

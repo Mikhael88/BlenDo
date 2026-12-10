@@ -191,6 +191,13 @@
    "usage": "In Edit Mode press 1/2/3: each mode remembers its own selection, like MODO."
   },
   {
+   "name": "selection_ux",
+   "title": "Selection UX",
+   "category": "3D View",
+   "blurb": "Select/deselect through occluding meshes with Alt+LMB / Ctrl+Alt+LMB and separate active/inactive viewport display.",
+   "usage": "In Object Mode use Alt+LMB or Ctrl+Alt+LMB to pick through meshes, or open Sidebar (N) > UX > Selection Display."
+  },
+  {
    "name": "smoothing_groups",
    "title": "Smoothing Groups",
    "category": "Mesh",
