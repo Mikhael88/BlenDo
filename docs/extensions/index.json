@@ -6,22 +6,22 @@
     {
       "schema_version": "1.0.0",
       "id": "mikhael_suite",
-      "name": "Mikhael Addons Suite",
-      "tagline": "All Mikhael88 workflow tools in one, toggle what you need",
-      "version": "1.0.5",
+      "name": "BlenDo",
+      "tagline": "MODO-style workflow tools for Blender \u2014 toggle what you need",
+      "version": "1.0.6",
       "type": "add-on",
       "maintainer": "Michele Faccoli",
       "license": [
         "SPDX:GPL-3.0-or-later"
       ],
       "blender_version_min": "5.0.0",
-      "website": "https://mikhael88.github.io/blender-addons/",
+      "website": "https://mikhael88.github.io/BlenDo/",
       "tags": [
         "Modeling"
       ],
-      "archive_url": "./mikhael_suite-1.0.5.zip",
-      "archive_size": 304704,
-      "archive_hash": "sha256:9d1e8558bdfad811a3ee075923d5657c04be0ec0c3611feea4cc16e37cbac32c"
+      "archive_url": "./mikhael_suite-1.0.6.zip",
+      "archive_size": 304592,
+      "archive_hash": "sha256:16278a1852538049da1ca5a11e1a78a13b6cd7874fd62631b5621120040e7f52"
     }
   ]
 }
