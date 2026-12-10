@@ -62,6 +62,7 @@ re-download is needed.
 | Multires Hotkeys | Sculpt | D / Shift+D multires levels, Ctrl+D subdivide | [read](addons/mikhael_suite/tools/multires_hotkeys/README.md) |
 | N-Panel Quick Toggle | Interface | Disable the add-on owning a sidebar panel from button right-click menu | [read](addons/mikhael_suite/tools/n_panel_quick_toggle/README.md) |
 | Outliner Parent Focus | Interface | Auto-expand parents, solo selected objects, and tint parent rows red | [read](addons/mikhael_suite/tools/outliner_parent_focus/README.md) |
+| Outliner Task Color | Interface | Eight persistent object workflow colors in the Outliner, without changing viewport colors | [read](addons/mikhael_suite/tools/outliner_task_color/README.md) |
 | QS Command Palette | Interface | Shift+Space fuzzy command palette for operators, add-ons, and N-tabs | [read](addons/mikhael_suite/tools/qs_command_palette/README.md) |
 | Quick Camera Gizmo | Camera | On-screen gizmo to select/switch cameras in camera view | [read](addons/mikhael_suite/tools/quick_camera_gizmo/README.md) |
 | Quick Material Assign | Material | Alt+M material assign on faces; M stays merge | [read](addons/mikhael_suite/tools/quick_material_assign/README.md) |

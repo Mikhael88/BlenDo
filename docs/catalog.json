@@ -142,6 +142,13 @@
    "usage": "Use the Auto, Solo, and Red highlight toggles or click the red parent pill in the Outliner header."
   },
   {
+   "name": "outliner_task_color",
+   "title": "Outliner Task Color",
+   "category": "Interface",
+   "blurb": "Assign eight persistent object workflow colors, displayed as conservative row tints in the stock Blender Outliner.",
+   "usage": "Right-click an object in the Outliner and choose a swatch under Task Color; choose None to clear."
+  },
+  {
    "name": "qs_command_palette",
    "title": "QS Command Palette",
    "category": "Interface",

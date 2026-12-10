@@ -1,0 +1,11 @@
+schema_version = "1.0.0"
+id = "outliner_task_color"
+version = "1.0.0"
+name = "Outliner Task Color"
+tagline = "Assign eight persistent workflow colors to objects and display them in the Outliner"
+maintainer = "Michele Faccoli"
+type = "add-on"
+tags = ["User Interface"]
+blender_version_min = "5.3.0"
+license = ["SPDX:GPL-3.0-or-later"]
+website = "https://mikhael88.github.io/BlenDo/"

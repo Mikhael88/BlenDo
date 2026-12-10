@@ -458,6 +458,14 @@ def g_outliner_parent_focus(c, a):
     c.rrect(28,27,22,8,2, WHITE, 0.55)
     c.rrect(28,41,22,8,2, a, 0.9)
 
+def g_outliner_task_color(c, a):
+    c.rrect(11,11,42,12,2.5, a, 0.88)
+    c.rrect(11,26,42,12,2.5, WHITE, 0.26)
+    c.rrect(11,41,42,11,2.5, (0.30, 0.66, 0.92), 0.88)
+    for y in (17, 32, 46):
+        c.circle((17,y), 2.3, WHITE, 0.88)
+        c.rect(23,y-1,21,2, WHITE, 0.82)
+
 def g_qs_command_palette(c, a):
     c.rrect(11,13,42,10,3, WHITE, 0.85)
     c.circle((17,18), 2.4, a)
@@ -511,6 +519,7 @@ GLYPHS = {
     "modo_wall_mode": ("mesh", g_modo_wall_mode),
     "n_panel_quick_toggle": ("view", g_n_panel_quick_toggle),
     "outliner_parent_focus": ("view", g_outliner_parent_focus),
+    "outliner_task_color": ("view", g_outliner_task_color),
     "qs_command_palette": ("view", g_qs_command_palette),
 }
 
